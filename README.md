@@ -1,9 +1,11 @@
-# CaliCoach — PWA privata per Andrea e Patti
+# CaliCoach — PWA privata per Andrea e Patti · v0.2
 
 Web app per allenamenti di calisthenics: due profili, compilazione delle serie, storico, proposte da approvare e chat AI opzionale con Gemini.
 
 ## Già funzionante
 - Profili **Andrea** e **Patti**, con programmi e diari distinti.
+- Tre programmi A/B/C per ciascun profilo, con scheda A migrata dalla vecchia versione senza perdere gli aggiornamenti approvati.
+- Timer recupero 60/90/120 secondi con pausa, reset e conteggio in tempo reale.
 - Serie, ripetizioni e fatica percepita, storico locale e download backup JSON.
 - Suggerimenti automatici di base a regole e flusso **Approva / Rifiuta**.
 - Interfaccia **Coach AI** con chat e analisi post-allenamento; funziona quando si configurano su Vercel le variabili qui sotto. Ogni proposta resta in sospeso fino all'approvazione.
@@ -37,3 +39,6 @@ Vercel riconosce Vite e pubblica il frontend da `dist`; i file `api/*.js` sono f
 - Supabase: due account e sincronizzazione di dati con RLS quando il servizio sarà disponibile.
 - Import da backup, cronometro recuperi, calendario, conferma individuale delle modifiche.
 - Rate limiting distribuito e controlli per un eventuale rilascio pubblico.
+
+## Note versione 0.2
+Gli allenamenti già salvati prima della 0.2 sono attribuiti alla scheda A. Le schede B e C sono programmi iniziali da personalizzare, non sostituiscono la supervisione di un coach. Il timer è manuale e non manda notifiche push; su iPhone, quando l'app viene sospesa, la visualizzazione recupera il tempo corretto quando torni sulla pagina. Le bozze delle serie vengono conservate per scheda nella sessione corrente del browser.
