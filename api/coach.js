@@ -17,14 +17,26 @@ export default async function handler(req,res){
  const history=Array.isArray(b.history)?b.history.slice(0,5):[];
  const messages=Array.isArray(b.messages)?b.messages.slice(-6).map(m=>({role:m.role,content:String(m.content||'').slice(0,900)})):[];
  const payload={profile:b.profile,mode:b.mode,plan:safePlan,history,messages,message:b.message};
- const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+ const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),18000);
  try{
-  const result=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+  const requestModel=selected=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(selected)+':generateContent',{
    method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
    body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:JSON.stringify(payload)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.35,maxOutputTokens:1500}})
   });
-  if(!result.ok){if(result.status===429)return res.status(429).json({error:'Quota AI gratuita esaurita: riprova quando si rinnova.'});return res.status(502).json({error:'Provider AI non disponibile ('+result.status+').'})}
+  let result=await requestModel(model);
+  let usedModel=model;
+  if(result.status===404&&model!=='gemini-3.5-flash-lite'){
+    usedModel='gemini-3.5-flash-lite';
+    result=await requestModel(usedModel);
+  }
+  if(!result.ok){
+    if(result.status===429)return res.status(429).json({error:'Quota Gemini esaurita o limite di frequenza raggiunto. Riprova quando si rinnova.'});
+    if(result.status===404)return res.status(502).json({error:'Modello Gemini non disponibile per questa chiave ('+usedModel+'). Controlla i modelli disponibili in AI Studio.'});
+    if(result.status===400)return res.status(502).json({error:'Richiesta non supportata dal modello Gemini ('+usedModel+').'});
+    if(result.status===401||result.status===403)return res.status(502).json({error:'Chiave Gemini non autorizzata o API non abilitata sul progetto Google.'});
+    return res.status(502).json({error:'Provider Gemini non disponibile ('+result.status+').'});
+  }
   const j=await result.json();const raw=j?.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   let parsed;try{parsed=JSON.parse(raw)}catch{return res.status(502).json({error:'Risposta AI non valida'})}
   const validNames=new Map(safePlan.map(x=>[x[0],x[1]]));
