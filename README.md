@@ -1,31 +1,39 @@
-# CaliCoach — PWA MVP 0.1
+# CaliCoach — PWA privata per Andrea e Patti
 
-Applicazione personale per Andrea e Patti, con due profili, schede di calisthenics, registrazione delle serie, cronologia delle sessioni e proposte di progressione da approvare o rifiutare.
+Web app per allenamenti di calisthenics: due profili, compilazione delle serie, storico, proposte da approvare e chat AI opzionale con Gemini.
 
-## Avvio locale
-- Installa Node.js 20+.
-- Esegui `npm install` e `npm run dev`.
-- Apri l'indirizzo locale mostrato da Vite.
+## Già funzionante
+- Profili **Andrea** e **Patti**, con programmi e diari distinti.
+- Serie, ripetizioni e fatica percepita, storico locale e download backup JSON.
+- Suggerimenti automatici di base a regole e flusso **Approva / Rifiuta**.
+- Interfaccia **Coach AI** con chat e analisi post-allenamento; funziona quando si configurano su Vercel le variabili qui sotto. Ogni proposta resta in sospeso fino all'approvazione.
 
-## Pubblicazione iniziale
-Importa il repository privato in Vercel come progetto Vite, usando build `npm run build` e output `dist`. Non richiede chiavi API e non genera chiamate AI. Il manifest offre una modalità di aggiunta alla schermata Home; caching offline completo e push notification non sono ancora implementati.
+## Configurazione AI gratuita
+1. Crea una chiave API nel tuo Google AI Studio, scegliendo un progetto/modello **con piano gratuito**. Non attivare fatturazione né un piano pay-as-you-go se vuoi evitare ogni addebito.
+2. In **Vercel → calicoach → Settings → Environment Variables**, inserisci:
+   - `GEMINI_API_KEY`: chiave Gemini **segreta**, solo server.
+   - `COACH_ACCESS_CODE`: passphrase privata lunga **almeno 16 caratteri** e difficile da indovinare, conosciuta solo da Andrea e Patti.
+   - `GEMINI_MODEL` (opzionale): un modello effettivamente disponibile nel piano gratuito del tuo account, ad esempio `gemini-2.5-flash` se ancora supportato.
+3. Abilita le variabili sull'ambiente Production ed esegui un nuovo deployment. Non aggiungere mai questi valori al repository e non usare il prefisso `VITE_`.
+4. Apri la scheda **Coach** e inserisci la passphrase nel campo previsto. È conservata solo nella sessione del browser e inviata all'endpoint `/api/coach` per ogni richiesta. Non è un account né una password di accesso all'app.
 
-## Funzionalità effettive
-- Profili Andrea e Patti nello stesso browser.
-- Schede iniziali distinte, modificabili tramite proposte approvate.
-- Compilazione di 3 serie per esercizio, fatica da 1 a 10 e note.
-- Storico separato salvato in localStorage.
-- Analisi basilare **a regole, non AI**, che propone alcuni incrementi conservativi e li applica solo dopo approvazione.
+L'endpoint di Vercel controlla origine e passphrase, limita dimensione delle richieste, mantiene la chiave API server-side e gestisce esaurimento della quota AI. Questo **non sostituisce** autenticazione e rate limiting distribuito per un prodotto pubblico: usalo solo privatamente. Il provider può comunque cambiare quote o disponibilità; zero costi non implica API illimitata.
 
-## Limitazioni importanti
-- Non c'è ancora una chat AI attiva: è volutamente disabilitata in attesa di un backend con autenticazione e rate limiting. Non inserire una chiave Gemini nel codice frontend.
-- I dati restano solo nel singolo browser: non sono sincronizzati fra dispositivi; cancellare i dati del browser li elimina.
-- Non ci sono account né un database cloud.
-- Le proposte basate su poche misurazioni non valutano direttamente la tecnica; quando viene segnalato dolore non vengono proposti incrementi.
-- La PWA non è ancora offline-first. Non è pronta per un uso pubblico o commerciale.
+## Dati e limiti attuali
+- Tutto lo storico è in `localStorage` **per browser**, non sincronizzato tra due iPhone. Utilizzare il bottone **Esporta backup JSON**. La reinstallazione o cancellazione dei dati del browser può cancellare il diario.
+- Non sono ancora disponibili sincronizzazione Supabase, import backup, account, servizio offline, notifiche o chat vocale.
+- Le risposte AI sono proposte da valutare; l'AI non conosce direttamente qualità dei movimenti e non sostituisce un professionista della salute.
+- Un cambio di scheda approvato modifica il programma di quel profilo solo nel dispositivo corrente.
 
-## Prossimi passaggi
-1. Autenticazione privata dei due utenti e database Supabase con policy RLS.
-2. Backend autenticato e limitato nel consumo API, con chiave Gemini server-side e nessun servizio a pagamento attivato.
-3. Chat AI con JSON strutturato, proposte versionate e approvazione individuale.
-4. Service worker PWA e backup/esportazione dei dati.
+## Sviluppo
+```bash
+npm install
+npm run dev
+npm run build
+```
+Vercel riconosce Vite e pubblica il frontend da `dist`; i file `api/*.js` sono funzioni serverless Vercel.
+
+## Roadmap
+- Supabase: due account e sincronizzazione di dati con RLS quando il servizio sarà disponibile.
+- Import da backup, cronometro recuperi, calendario, conferma individuale delle modifiche.
+- Rate limiting distribuito e controlli per un eventuale rilascio pubblico.
