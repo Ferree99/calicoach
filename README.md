@@ -65,3 +65,18 @@ Gli allenamenti già salvati prima della 0.2 sono attribuiti alla scheda A. Le s
 - Se la difficoltà di un esercizio risulta 9–10 o vengono riferiti dolori, non si generano proposte di progressione automatica per la sessione.
 - La schermata **Riscald.** ha un timer selezionabile da 5, 8 o 10 minuti, con Avvia/Pausa/Reset. Rimane montata mentre passi alle altre sezioni, così il timer continua a contare. Su iPhone non ci sono notifiche affidabili a schermo bloccato.
 - Lo storico prima della v0.5 resta leggibile; per i dati vecchi il campo `difficulty` rimane assente e Gemini non deve inventarlo.
+
+## v0.6 — Supabase senza registrazione (attivazione manuale)
+Progetto Supabase indipendente: `ptlvuknbthkbknwvqroa` (Frankfurt). Tabella `public.calicoach_profiles` con RLS e accesso rimosso a `anon`/`authenticated`; solo il backend server-side Vercel usa la chiave privilegiata.
+
+Configura su **Vercel → Project → Settings → Environment Variables**, solo in server environment (NON nomi `VITE_`):
+- `SUPABASE_URL=https://ptlvuknbthkbknwvqroa.supabase.co`
+- `SUPABASE_SERVICE_ROLE_KEY` = legacy service_role key del progetto Supabase, segreta, reperibile dal dashboard API Keys; **NON** incollarla nel client o in chat.
+- `SYNC_CODE_ANDREA` = codice casuale segreto di almeno 24 caratteri
+- `SYNC_CODE_PATTI` = secondo codice casuale, distinto, di almeno 24 caratteri
+
+Ripubblica su Vercel dopo aver configurato. L'app rimane utilizzabile offline e in locale anche se il backend di sincronizzazione non è pronto.
+
+Nel tab **Storico**, inserisci il codice di sincronizzazione privato del profilo e premi **Controlla cloud**. Se il cloud è vuoto, scegli **Carica dati locali**; se contiene già dati, scegli consapevolmente **Scarica dati cloud** oppure **Carica dati locali** (sovrascrive i dati cloud e richiede conferma). Prima del ripristino viene esportato un backup locale. Dopo la connessione le modifiche al profilo vengono salvate automaticamente in circa 2 secondi. Ogni scrittura usa un numero di revisione: se un altro dispositivo ha scritto nel frattempo, viene bloccata e serve risolvere manualmente il conflitto.
+
+La chiave di sincronizzazione viene ricordata solo nella sessione del browser; a una nuova sessione potrebbe essere richiesto di inserirla di nuovo. Il backup non sincronizza le sessioni workout ancora attive o la chat Gemini locale. La modalità multi-device simultanea è **limitata**: se scatta un conflitto è necessario decidere manualmente quale versione tenere. Nessuna garanzia di merge automatico. Non condividere mai `SUPABASE_SERVICE_ROLE_KEY`.
