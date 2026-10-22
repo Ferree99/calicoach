@@ -13,7 +13,7 @@ Web app per allenamenti di calisthenics: due profili, compilazione delle serie, 
 2. In **Vercel → calicoach → Settings → Environment Variables**, inserisci:
    - `GEMINI_API_KEY`: chiave Gemini **segreta**, solo server.
    - `COACH_ACCESS_CODE`: passphrase privata lunga **almeno 16 caratteri** e difficile da indovinare, conosciuta solo da Andrea e Patti.
-   - `GEMINI_MODEL` (opzionale): un modello effettivamente disponibile nel piano gratuito del tuo account, ad esempio `gemini-2.5-flash` se ancora supportato.
+   - `GEMINI_MODEL` (opzionale): un modello effettivamente disponibile nel piano gratuito del tuo account, ad esempio `gemini-3.5-flash-lite` se ancora supportato.
 3. Abilita le variabili sull'ambiente Production ed esegui un nuovo deployment. Non aggiungere mai questi valori al repository e non usare il prefisso `VITE_`.
 4. Apri la scheda **Coach** e inserisci la passphrase nel campo previsto. È conservata solo nella sessione del browser e inviata all'endpoint `/api/coach` per ogni richiesta. Non è un account né una password di accesso all'app.
 
