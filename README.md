@@ -42,3 +42,11 @@ Vercel riconosce Vite e pubblica il frontend da `dist`; i file `api/*.js` sono f
 
 ## Note versione 0.2
 Gli allenamenti già salvati prima della 0.2 sono attribuiti alla scheda A. Le schede B e C sono programmi iniziali da personalizzare, non sostituiscono la supervisione di un coach. Il timer è manuale e non manda notifiche push; su iPhone, quando l'app viene sospesa, la visualizzazione recupera il tempo corretto quando torni sulla pagina. Le bozze delle serie vengono conservate per scheda nella sessione corrente del browser.
+
+## v0.3 — modalità allenamento attivo
+- Seleziona A/B/C e premi **Inizia allenamento**. Il timer generale registra l'intera durata.
+- Ogni serie ha input del risultato e un pulsante di conferma. Alla conferma parte automaticamente il recupero (60/90/120 secondi selezionabili).
+- La sessione attiva viene conservata in localStorage per profilo, anche se si ricarica la pagina. Cambiare scheda durante una sessione è bloccato.
+- **Termina e analizza** salva durata, risultati, RPE e note nello storico; avvia poi il normale flusso di analisi Gemini e approvazione delle modifiche.
+- Il timer ricalcola il tempo dalla data di inizio; non offre ancora notifiche affidabili quando Safari è sospeso o lo schermo è bloccato.
+- Non leggere né scrivere dati Apple Salute dall'app PWA: HealthKit richiede un'app iOS con relativa capability e autorizzazioni. Per i battiti live da Apple Watch serve integrare anche un'app watchOS o altro canale nativo supportato. Nessuna sincronizzazione Salute/Watch è attiva in questa versione.
