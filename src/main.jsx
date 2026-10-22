@@ -21,7 +21,7 @@ function App(){
  const key=user+'-'+planId;
  const savedDraft=(()=>{try{return JSON.parse(sessionStorage.getItem('calicoach-draft-'+key))||{}}catch{return {}}})();
  const currentEntries=draftKey===key?entries:savedDraft;
- const changePlan=id=>{setDraftKey('');setData(d=>({...d,activePlans:{...d.activePlans,[user]:id}}));setAiTrigger('')};
+ const changePlan=id=>{if(id!==planId&&localStorage.getItem('calicoach-active-'+user)){alert('Termina prima l’allenamento attivo per cambiare scheda.');return}setDraftKey('');setData(d=>({...d,activePlans:{...d.activePlans,[user]:id}}));setAiTrigger('')};
  const setProfile=(name)=>{setAiTrigger('');setDraftKey('');setData(d=>({...d,profile:name}));setEntries({});setNote('');setTab('scheda')};
  const update=(index,series,val)=>{const next={...currentEntries,[index]:{...currentEntries[index],[series]:val}};setDraftKey(key);setEntries(next);sessionStorage.setItem('calicoach-draft-'+key,JSON.stringify(next))};
  const finishSession=(session)=>{const sessionPlan=session.planId||'A';setData(d=>({...d,history:{...d.history,[user]:[session,...d.history[user]]},proposals:{...d.proposals,[user]:[{id:session.id,status:'pending',planId:sessionPlan,session,changes:makeSuggestions(session.results,session.rpe,session.note)},...d.proposals[user]]}}));setAiTrigger(session.id);setTab('coach');};
