@@ -57,3 +57,11 @@ Gli allenamenti già salvati prima della 0.2 sono attribuiti alla scheda A. Le s
 - Durante la sessione, **Annulla e azzera workout** richiede conferma e cancella soltanto la sessione in corso, senza scrivere nulla nello storico.
 - La nuova sezione **Riscald.** è sempre raggiungibile dalla barra inferiore (anche durante una sessione). Include una checklist di attivazione, mobilità e preparazione specifica, con azzeramento.
 - Storico e schede preesistenti restano nella chiave locale `calicoach-local-v1`. Per sicurezza esportare regolarmente i dati dalla sezione Storico.
+
+## v0.5 — Analisi AI avanzata e timer riscaldamento
+- Nel workout, prima di terminare, puoi indicare la difficoltà percepita **1–10 per ogni esercizio**. Il valore viene conservato nella sessione attiva e nello storico, anche dopo aver cambiato sezione.
+- Il coach Gemini riceve un **riepilogo degli ultimi 90 giorni**: fino a 12 sessioni recenti tra schede A/B/C, andamento dei singoli esercizi della scheda in esame e carico settimanale complessivo. Non vengono mescolati i profili.
+- Gemini deve considerare affaticamento, recupero e sovrapposizione degli esercizi e proporre cambiamenti prudenti; le modifiche **non vengono mai applicate senza approvazione**.
+- Se la difficoltà di un esercizio risulta 9–10 o vengono riferiti dolori, non si generano proposte di progressione automatica per la sessione.
+- La schermata **Riscald.** ha un timer selezionabile da 5, 8 o 10 minuti, con Avvia/Pausa/Reset. Rimane montata mentre passi alle altre sezioni, così il timer continua a contare. Su iPhone non ci sono notifiche affidabili a schermo bloccato.
+- Lo storico prima della v0.5 resta leggibile; per i dati vecchi il campo `difficulty` rimane assente e Gemini non deve inventarlo.
