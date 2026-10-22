@@ -50,3 +50,10 @@ Gli allenamenti già salvati prima della 0.2 sono attribuiti alla scheda A. Le s
 - **Termina e analizza** salva durata, risultati, RPE e note nello storico; avvia poi il normale flusso di analisi Gemini e approvazione delle modifiche.
 - Il timer ricalcola il tempo dalla data di inizio; non offre ancora notifiche affidabili quando Safari è sospeso o lo schermo è bloccato.
 - Non leggere né scrivere dati Apple Salute dall'app PWA: HealthKit richiede un'app iOS con relativa capability e autorizzazioni. Per i battiti live da Apple Watch serve integrare anche un'app watchOS o altro canale nativo supportato. Nessuna sincronizzazione Salute/Watch è attiva in questa versione.
+
+## v0.4 — Anteprima schede, modifica manuale, reset e riscaldamento
+- Ogni scheda A/B/C mostra l'elenco completo degli esercizi prima dell'avvio. **Modifica** permette di rinominare esercizi, cambiare il target testuale, riordinare, eliminare e aggiungere esercizi (fino a 30); **Salva scheda** mantiene la modifica nel browser e vale soltanto per il profilo selezionato.
+- Non si possono modificare le schede mentre è attivo un allenamento per quel profilo. La sessione usa comunque una copia degli esercizi presenti al suo avvio.
+- Durante la sessione, **Annulla e azzera workout** richiede conferma e cancella soltanto la sessione in corso, senza scrivere nulla nello storico.
+- La nuova sezione **Riscald.** è sempre raggiungibile dalla barra inferiore (anche durante una sessione). Include una checklist di attivazione, mobilità e preparazione specifica, con azzeramento.
+- Storico e schede preesistenti restano nella chiave locale `calicoach-local-v1`. Per sicurezza esportare regolarmente i dati dalla sezione Storico.
