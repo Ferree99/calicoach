@@ -1,0 +1,35 @@
+const MAX_BODY=18000;
+const instruction=`Sei CaliCoach, un coach di calisthenics prudente e pratico che parla in italiano. Segui SOLO il profilo selezionato; non confondere mai Andrea e Patti. Non diagnosticare condizioni mediche. Se dolore, sintomi o infortuni: interrompi progressioni e consiglia un professionista se necessario. Valuta tecnica riferita, fatica, risultati e recupero. Usa progressioni conservative, non aumentare automaticamente la scheda. Rispondi SOLO con JSON valido {"reply":"testo conciso","changes":[{"name":"nome esercizio IDENTICO a quello attuale","target":"nuovo target leggibile, es. 3 × 8–10","why":"motivo"}]}. changes max 3, solo se motivati dai dati, mai con dolore. Le changes sono proposte e saranno applicate solo dopo consenso esplicito. Non attribuire dati non presenti.`;
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','no-store');
+ if(req.method!=='POST')return res.status(405).json({error:'Metodo non consentito'});
+ const origin=req.headers.origin;
+ const url='https://'+req.headers.host;
+ if(origin&&origin!==url)return res.status(403).json({error:'Origine non consentita'});
+ const access=process.env.COACH_ACCESS_CODE,apiKey=process.env.GEMINI_API_KEY;
+ if(!access||!apiKey)return res.status(503).json({error:'Coach AI non configurato. Servono COACH_ACCESS_CODE e GEMINI_API_KEY su Vercel.'});
+ if(access.length<16)return res.status(503).json({error:'Imposta un codice di accesso di almeno 16 caratteri.'});
+ if(req.headers['x-coach-access']!==access)return res.status(401).json({error:'Codice privato non corretto'});
+ const size=Number(req.headers['content-length']||0);if(size>MAX_BODY)return res.status(413).json({error:'Richiesta troppo grande'});
+ const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
+ if(!b||!['Andrea','Patti'].includes(b.profile)||!['chat','analysis'].includes(b.mode)||typeof b.message!=='string'||b.message.length>1600||!Array.isArray(b.plan)||b.plan.length>30)return res.status(400).json({error:'Dati non validi'});
+ const safePlan=b.plan.filter(p=>Array.isArray(p)&&p.length===2).map(p=>[String(p[0]).slice(0,80),String(p[1]).slice(0,80)]);
+ const history=Array.isArray(b.history)?b.history.slice(0,5):[];
+ const messages=Array.isArray(b.messages)?b.messages.slice(-6).map(m=>({role:m.role,content:String(m.content||'').slice(0,900)})):[];
+ const payload={profile:b.profile,mode:b.mode,plan:safePlan,history,messages,message:b.message};
+ const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),18000);
+ try{
+  const result=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+   method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+   body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:JSON.stringify(payload)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.35,maxOutputTokens:1500}})
+  });
+  if(!result.ok){if(result.status===429)return res.status(429).json({error:'Quota AI gratuita esaurita: riprova quando si rinnova.'});return res.status(502).json({error:'Provider AI non disponibile ('+result.status+').'})}
+  const j=await result.json();const raw=j?.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
+  let parsed;try{parsed=JSON.parse(raw)}catch{return res.status(502).json({error:'Risposta AI non valida'})}
+  const validNames=new Map(safePlan.map(x=>[x[0],x[1]]));
+  const changes=Array.isArray(parsed.changes)?parsed.changes.slice(0,3).filter(c=>c&&validNames.has(c.name)&&typeof c.target==='string'&&c.target.length<=70&&typeof c.why==='string').map(c=>({name:c.name,previous:validNames.get(c.name),target:c.target,why:c.why.slice(0,300)})):[];
+  const symptom=/dolor|infortun|vertigin|fitta|formicol|male alla|male al/i.test(history[0]?.note||'');
+  return res.status(200).json({reply:String(parsed.reply||'Analisi completata.').slice(0,3000),changes:symptom?[]:changes});
+ }catch(e){return res.status(502).json({error:e.name==='AbortError'?'Tempo massimo AI superato':'Impossibile contattare il provider AI'})}finally{clearTimeout(timeout)}
+}
