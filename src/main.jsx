@@ -1,0 +1,37 @@
+import React,{useEffect,useState} from 'react';
+import{createRoot}from'react-dom/client';
+import{Dumbbell,ClipboardList,MessageCircle,History,Check}from'lucide-react';
+import './style.css';
+const base={
+ Andrea:[['Handstand al muro','3 × 15–25 s'],['Pseudo-planche push-up','3 × 6–10'],['Pike push-up','3 × 6'],['Affondi indietro','3 × 10/gamba'],['Push-up classici','3 × 10–15'],['Hollow body hold','3 × 20–30 s'],['Reverse snow angels','3 × 12']],
+ Patti:[['Pike hold','3 × 15–20 s'],['Push-up classici','3 × 5–8'],['Push-up inclinati','3 × 8–12'],['Affondi indietro','3 × 8–10/gamba'],['Glute bridge','3 × 15–20'],['Dead bug','3 × 8–10/lato'],['Reverse snow angels','3 × 12']]
+};
+const empty=()=>({profile:'Andrea',plans:structuredClone(base),history:{Andrea:[],Patti:[]},proposals:{Andrea:[],Patti:[]}});
+const storage='calicoach-local-v1';
+function App(){
+ const [data,setData]=useState(()=>{try{const value=JSON.parse(localStorage.getItem(storage));return value?.plans?value:empty()}catch{return empty()}});
+ const [tab,setTab]=useState('scheda'),[entries,setEntries]=useState({}),[rpe,setRpe]=useState(6),[note,setNote]=useState(''),[text,setText]=useState('');
+ useEffect(()=>localStorage.setItem(storage,JSON.stringify(data)),[data]);
+ const user=data.profile,plan=data.plans[user],history=data.history[user],proposals=data.proposals[user];
+ const setProfile=(name)=>{setData(d=>({...d,profile:name}));setEntries({});setNote('');setTab('scheda')};
+ const update=(index,series,val)=>setEntries(e=>({...e,[index]:{...e[index],[series]:val}}));
+ const finish=()=>{const result=plan.map(([name,target],i)=>({name,target,sets:[0,1,2].map(j=>entries[i]?.[j]??'')}));if(!result.some(r=>r.sets.some(v=>v!==''))){alert('Compila almeno una serie.');return}
+ const session={id:Date.now().toString(),date:new Date().toISOString(),rpe,note,results:result};
+ setData(d=>({...d,history:{...d.history,[user]:[session,...d.history[user]]},proposals:{...d.proposals,[user]:[{id:session.id,status:'pending',session,changes:makeSuggestions(result,rpe,note)},...d.proposals[user]]}}));
+ setEntries({});setNote('');setTab('coach')};
+ const decision=(id,approved)=>setData(d=>{const proposals=d.proposals[user].map(p=>p.id===id?{...p,status:approved?'approved':'rejected'}:p);const target=proposals.find(p=>p.id===id);let newPlan=d.plans[user];if(approved&&target?.changes?.length){newPlan=d.plans[user].map(row=>{const change=target.changes.find(c=>c.name===row[0]);return change?[row[0],change.target]:row})}return {...d,plans:{...d.plans,[user]:newPlan},proposals:{...d.proposals,[user]:proposals}}});
+ return <div className="app"><header><div className="brand"><Dumbbell/><span><strong>CaliCoach</strong><small>Personal trainer · versione iniziale</small></span></div><div className="people">{['Andrea','Patti'].map(n=><button className={user===n?'chosen':''} onClick={()=>setProfile(n)} key={n}>{n}</button>)}</div></header><main><div className="heading"><span className="eyebrow">{user.toUpperCase()}</span><h1>{tab==='scheda'?'Allenamento':tab==='coach'?'Coach e progressioni':'Storico allenamenti'}</h1><p>{tab==='scheda'?'Compila le serie: le modifiche della scheda richiedono la tua approvazione.':tab==='coach'?'Analisi preliminare a regole, senza AI cloud.':'Risultati salvati su questo dispositivo.'}</p></div>
+ {tab==='scheda'?<><div className="summary">{plan.length} esercizi · 3 serie ciascuno</div>{plan.map(([name,target],i)=><section className="panel" key={name}><div className="exercise"><b>{i+1}. {name}</b><span>{target}</span></div><div className="sets">{[0,1,2].map(j=><label key={j}>Serie {j+1}<input min="0" type="number" inputMode="numeric" value={entries[i]?.[j]??''} onChange={e=>update(i,j,e.target.value)} placeholder="—"/></label>)}</div></section>)}<section className="panel"><h3>Valutazione finale</h3><label>Fatica percepita: {rpe}/10<input type="range" min="1" max="10" value={rpe} onChange={e=>setRpe(Number(e.target.value))}/></label><textarea placeholder="Tecnica, difficoltà, fastidi..." value={note} onChange={e=>setNote(e.target.value)}/><button className="primary" onClick={finish}>Concludi e analizza <Check size={17}/></button></section></>:
+ tab==='coach'?<><section className="panel"><h3>Coach AI · prossimo collegamento</h3><p>La chat con Gemini verrà attivata dopo la protezione dell'endpoint e delle chiavi. Qui intanto trovi le proposte automatiche basate sulle serie completate.</p><textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Qui potrai chiedere modifiche alla scheda..." disabled/><button disabled>Chat AI non ancora attiva</button></section>{proposals.map(p=><section className="panel" key={p.id}><div className="exercise"><b>Analisi del {new Date(p.session.date).toLocaleDateString('it-IT')}</b><span>{p.status==='pending'?'Da approvare':p.status==='approved'?'Approvata':'Rifiutata'}</span></div><p>Fatica dichiarata: {p.session.rpe}/10. {p.session.note||''}</p>{p.changes.length?p.changes.map((c,i)=><div className="change" key={i}><b>{c.name}</b><span>{c.previous} → {c.target}</span><p>{c.why}</p></div>):<p>Nessun cambiamento proposto: mantieni la scheda e registra un'altra sessione.</p>}{p.status==='pending'&&<div className="actions"><button onClick={()=>decision(p.id,false)}>Rifiuta</button><button className="primary" onClick={()=>decision(p.id,true)}>Approva proposte</button></div>}</section>)}</>:
+ <>{history.length?history.map(h=><section className="panel" key={h.id}><h3>{new Date(h.date).toLocaleString('it-IT')} · fatica {h.rpe}/10</h3>{h.results.map((r,i)=><div className="historyRow" key={i}><span>{r.name}</span><b>{r.sets.join(' / ')}</b></div>)}{h.note&&<p>{h.note}</p>}</section>):<section className="panel">Non ci sono allenamenti registrati.</section>}</>}
+ </main><nav>{[['scheda',ClipboardList,'Scheda'],['coach',MessageCircle,'Coach'],['storico',History,'Storico']].map(([id,Icon,name])=><button className={tab===id?'active':''} onClick={()=>setTab(id)} key={id}><Icon size={20}/>{name}</button>)}</nav></div>
+}
+function makeSuggestions(results,rpe,note){
+ if(/dolor|infortun|vertigin|male alla|male al/i.test(note))return [];
+ if(rpe>=8)return [];
+ const changes=[];
+ for(const r of results){if(r.sets.some(v=>v===''))continue;const nums=r.sets.map(Number);if(nums.some(n=>!Number.isFinite(n)||n<=0))continue;
+ const match=r.target.match(/^3\s*[×x]\s*(\d+)(?:\s*[–-]\s*(\d+))?/);if(!match)continue;
+ const upper=Number(match[2]||match[1]);if(nums.every(n=>n>=upper)&&rpe<=6){const newLower=upper+1;changes.push({name:r.name,previous:r.target,target:r.target.replace(match[0], '3 × '+newLower),why:'Hai raggiunto il target nelle tre serie. Aumento minimo da verificare dopo approvazione e tecnica corretta.'})}
+ if(changes.length>=2)break;}return changes}
+createRoot(document.getElementById('root')).render(<App/>);
