@@ -15,3 +15,22 @@
 .warm-timer{margin:16px 0;padding:16px;border-radius:13px;border:1px solid #516944;background:#162729}.warm-clock{text-align:center;font-size:52px;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:2px;color:#dfff9d}.warm-timer .timer-options{margin:10px 0 15px}.warm-timer .timer-actions button.primary{background:#a3e635;color:#152012}.warm-timer p{font-size:11px;margin:10px 0 0}
 
 .sync-title{display:flex;align-items:center;gap:9px}.sync-title svg{color:#a3e635}.sync-title h3{margin:0}.sync-actions{display:flex;gap:8px;margin:14px 0}.sync-actions button,.sync-choice button{border:1px solid #46566c;border-radius:10px;background:#2b3a50;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px}.sync-choice{border:1px solid #3c6b4d;border-radius:12px;padding:12px;display:grid;gap:8px}.sync-choice p{margin:0 0 5px}.sync-choice button.primary{background:#a3e635;color:#13220e;border:none}.sync-status{color:#c7eb92!important;font-weight:600}.sync-warning{font-size:12px!important}
+
+/* CaliCoach 0.7 — progress dashboard */
+.progress-intro{margin:0 0 16px}.progress-intro strong{font-size:16px}.progress-intro p,.progress-hint{font-size:12px!important;color:#9fafc1!important;line-height:1.5}
+.progress-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.progress-kpi{background:#19263b;border:1px solid #34445b;border-radius:14px;padding:15px 12px;min-width:0;display:grid;gap:6px}
+.progress-kpi svg{color:#a3e635}.progress-kpi strong{font-size:25px;font-variant-numeric:tabular-nums}.progress-kpi span{color:#aab8cb;font-size:11px}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.progress-head h3{display:flex;align-items:center;gap:8px;margin:0}.progress-head h3 svg{color:#a3e635}.progress-head>span{color:#a5b6c9;font-size:12px}
+.progress-select{display:grid;gap:6px;color:#9eacc3;font-size:12px}.progress-select select{width:100%;background:#101a2b;color:#f4f7fc;border:1px solid #455871;border-radius:10px;padding:12px;min-width:0}
+.progress-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+.progress-feature>div{display:grid;gap:6px}.progress-feature span{color:#a7b4c5;font-size:11px}.progress-feature strong{color:#a3e635;font-size:24px;font-variant-numeric:tabular-nums}.progress-feature small,.record-row small{font-size:11px;color:#b1c6a3}
+.progress-chart{width:100%;overflow:hidden}.progress-chart svg{width:100%;height:auto;display:block;min-height:130px;max-height:220px}
+.record-list{max-height:430px;overflow:auto}.record-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #344158}.record-row>div{display:grid;gap:4px;min-width:0}.record-row strong{font-size:13px;overflow-wrap:anywhere}.record-row span{font-size:11px;color:#9eacc3}.record-row>b{white-space:nowrap;color:#a3e635;font-size:19px}
+.cal-arrows{display:flex;gap:5px}.cal-arrows button{padding:7px!important;background:#2c3a50;color:#ecf1f9;border:0;border-radius:8px}.cal-month{text-transform:capitalize;font-weight:700;font-size:14px;margin-bottom:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-weekday{text-align:center;padding:5px 0;color:#9dadc1;font-size:11px}
+.cal-day{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;aspect-ratio:1;border-radius:10px!important;padding:0!important;background:#111d30;color:#dbe5f2;border:1px solid transparent;font-size:12px}
+.cal-day.trained{background:#2a3f2a;color:#e2ffd2;border-color:#507344}.cal-day.selected{outline:2px solid #a3e635;outline-offset:0}.cal-day.today{border-color:#98abc6}.cal-dot{display:block;width:5px;height:5px;border-radius:50%;background:#a3e635}
+.cal-detail{margin-top:15px;border-top:1px solid #354157;padding-top:13px}.cal-detail>strong{display:block;text-transform:capitalize;font-size:14px;margin-bottom:8px}.cal-session{padding:9px 0;font-size:12px;color:#c7d5e8;border-bottom:1px solid #2a364b}
+nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
+@media(max-width:370px){.progress-kpi strong{font-size:21px}.progress-feature strong{font-size:20px}.cal-grid{gap:3px}nav button{font-size:9px}nav button svg{width:18px;height:18px}}
