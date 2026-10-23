@@ -7,6 +7,7 @@ export const approvedIllustrations={
  'Affondi indietro':{slug:'affondi-indietro',ratio:'660 / 412.5'},
  'Squat a tempo':{slug:'squat-a-tempo',ratio:'660 / 412.5'},
  'Glute bridge':{slug:'glute-bridge',ratio:'660 / 412.5'},
+ 'Glute bridge con pausa':{slug:'glute-bridge',ratio:'660 / 412.5'},
  'Glute bridge a una gamba':{slug:'glute-bridge-a-una-gamba',ratio:'660 / 412.5'}
 };
 export function illustrationFor(name){
