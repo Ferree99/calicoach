@@ -1,0 +1,15 @@
+{
+  "primary": "#a3e635",
+  "secondary": "#fbbf24",
+  "neutral": "#687c93",
+  "source": "https://github.com/Ferree99/calicoach/blob/6d61860912315faecb2e450a520ec1ff9da5ae47/src/ExerciseVisual.jsx",
+  "exercise": "Handstand al muro",
+  "primaryGroups": [
+    "Spalle",
+    "Tricipiti"
+  ],
+  "secondaryGroups": [
+    "Core",
+    "Schiena"
+  ]
+}

@@ -1,11 +1,12 @@
 import React,{useEffect,useState} from 'react';
 import{X,Search,Info}from'lucide-react';
 import{exercises,findExercise}from './exerciseLibrary.js';
-import ExerciseVisual,{MusclesDiagram}from './ExerciseVisual.jsx';
-function InfoDetail({exercise}){
+import {MusclesDiagram}from './ExerciseVisual.jsx';
+import ExerciseMedia from './ExerciseMedia.jsx';
+function InfoDetail({exercise,profile}){
  return <div className="exercise-info">
  <div className="exercise-category">{exercise.category}</div>
- <ExerciseVisual exercise={exercise}/>
+ <ExerciseMedia exercise={exercise} profile={profile}/>
  <div className="library-muscle"><h3>Muscoli coinvolti</h3><MusclesDiagram exercise={exercise}/><p><strong>Principali:</strong> {exercise.primary.join(', ')}</p><p><strong>Secondari:</strong> {exercise.secondary.join(', ')}</p></div>
  <section><h3>Come si esegue</h3><ol>{exercise.steps.map((step,i)=><li key={i}>{step}</li>)}</ol></section>
  <section><h3>Errori comuni</h3><ul>{exercise.mistakes.map((step,i)=><li key={i}>{step}</li>)}</ul></section>
@@ -13,7 +14,7 @@ function InfoDetail({exercise}){
  <p className="exercise-disclaimer">Indicazioni generali, non una valutazione della tua tecnica. Se un movimento provoca dolore, interrompilo.</p>
  </div>;
 }
-export default function ExerciseLibrary({selected,onClose,browse=false}){
+export default function ExerciseLibrary({selected,onClose,browse=false,profile}){
  const [query,setQuery]=useState('');
  const [current,setCurrent]=useState(()=>findExercise(selected));
  useEffect(()=>{setCurrent(findExercise(selected));setQuery('')},[selected,browse]);
@@ -23,7 +24,7 @@ export default function ExerciseLibrary({selected,onClose,browse=false}){
  <div className="library-modal" role="dialog" aria-modal="true" aria-label={current?.name||'Libreria esercizi'}>
  <div className="library-top"><div><span className="eyebrow">CALICOACH · GUIDA ESERCIZI</span><h2>{current?.name||'Libreria esercizi'}</h2></div><button className="library-close" onClick={onClose} aria-label="Chiudi scheda esercizio"><X size={20}/></button></div>
  <div className="library-content">
- {current?<><button className="library-back" onClick={()=>setCurrent(null)}>← Torna alla libreria</button><InfoDetail exercise={current}/></>:<>
+ {current?<><button className="library-back" onClick={()=>setCurrent(null)}>← Torna alla libreria</button><InfoDetail exercise={current} profile={profile}/></>:<>
  {selected&&!findExercise(selected)&&<p className="library-empty"><Info size={17}/> Non ho ancora una guida specifica per «{selected}». Puoi cercare un esercizio simile nella libreria.</p>}
  <label className="library-search"><Search size={18}/><input autoFocus placeholder="Cerca un esercizio o categoria…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  <p className="library-count">{filtered.length} esercizi disponibili</p>

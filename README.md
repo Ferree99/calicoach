@@ -100,3 +100,12 @@ Nuova voce **Progressi** per Andrea e Patti, calcolata direttamente dallo storic
 - Le illustrazioni sono **schematiche**, non video di biomeccanica accurata: vanno interpretate insieme alle istruzioni scritte; non sostituiscono supervisione professionale.
 - Se una scheda contiene un esercizio personalizzato non ancora catalogato, l'app apre la ricerca e lo segnala, senza inventare istruzioni.
 - Nessun contenuto remoto, nuova chiave, libreria esterna o modifica al database; dati locali e sincronizzazione Supabase non cambiano.
+
+
+## Anatomical handstand video
+
+Handstand al muro now uses a locally hosted H.264 clip (720×720, 24 fps, 144 frames / 6 seconds), with muted inline autoplay, loop, pause and restart. The first available anatomical model is male. The female selection and all exercises without a verified clip retain the existing schematic illustration; failed video loading also falls back to it. Reduced-motion preference disables video autoplay.
+
+The Blender source is in the local `CaliCoach_Blender_Starter` project. The rig is a basic adaptation of the free Écorché male model and requires review for additional poses. The clip is a static isometric hold, not an entry/exit demonstration. No shorts are included. The materials match the existing muscle-map colors: primary `#a3e635`, secondary `#fbbf24`.
+
+Only register rendered and verified files in `src/exerciseMedia.js`. Media credits and CC BY-SA 4.0 license are served at `/exercises/credits.txt` and linked in the exercise sheet. This license notice applies to the adapted visual assets.
