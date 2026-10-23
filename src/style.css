@@ -34,3 +34,26 @@
 .cal-detail{margin-top:15px;border-top:1px solid #354157;padding-top:13px}.cal-detail>strong{display:block;text-transform:capitalize;font-size:14px;margin-bottom:8px}.cal-session{padding:9px 0;font-size:12px;color:#c7d5e8;border-bottom:1px solid #2a364b}
 nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
 @media(max-width:370px){.progress-kpi strong{font-size:21px}.progress-feature strong{font-size:20px}.cal-grid{gap:3px}nav button{font-size:9px}nav button svg{width:18px;height:18px}}
+
+/* CaliCoach 0.8 — exercise library and technique bottom sheet */
+.exercise-name-button{appearance:none;border:0;background:transparent;color:#eaf2fc;cursor:pointer;text-align:left;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-decoration-color:#a3e63577;text-underline-offset:4px;max-width:100%;padding:3px 0}
+.exercise-name-button:focus-visible,.library-modal button:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+.preview-exercise .exercise-name-button{font-size:13px;min-width:0;overflow-wrap:anywhere}
+.exercise .exercise-name-button{flex:1}
+.library-overlay{position:fixed;inset:0;z-index:1000;background:#020713d9;display:flex;align-items:flex-end;justify-content:center}
+.library-modal{width:100%;max-width:650px;height:min(91vh,890px);background:#142037;color:#e9eff8;border-radius:22px 22px 0 0;border:1px solid #3f5065;border-bottom:0;box-shadow:0 -15px 70px #0008;display:flex;flex-direction:column;overflow:hidden}
+.library-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 15px;border-bottom:1px solid #33445a}.library-top h2{margin:5px 0 0;font-size:21px;line-height:1.15}.library-top .eyebrow{font-size:9px}
+.library-close{background:#34445b;border:0;border-radius:11px;color:#e9f0f9;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0}
+.library-content{overflow-y:auto;padding:15px 18px max(30px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.library-back{border:0;background:none;color:#b7ee8e;margin-bottom:12px;padding:8px 0;font-size:13px}
+.exercise-category{color:#a3e635;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:3px 0 12px}
+.visual-block{margin-bottom:18px}.mannequin-stage{border:1px solid #3b4c62;border-radius:14px;overflow:hidden;background:#112033}.mannequin-stage svg{display:block;width:100%;height:auto;max-height:260px}
+.visual-controls{display:flex;gap:9px;justify-content:center;margin:10px 0}.visual-controls button{display:flex;align-items:center;gap:6px;border:1px solid #52617a;background:#27374c;border-radius:9px;padding:9px 13px;color:#f4f8fc;font-size:12px}
+.visual-caveat,.exercise-disclaimer{color:#98a9be!important;font-size:11px!important;line-height:1.5}
+.exercise-info section{padding:14px 0;border-top:1px solid #34445a}.exercise-info h3{font-size:16px;margin:0 0 12px}.exercise-info ol,.exercise-info ul{margin:0;padding-left:21px;color:#cfdae7;font-size:14px;line-height:1.6}.exercise-info li{margin:7px 0}.exercise-info p{font-size:13px;color:#c1d0df;line-height:1.5}
+.library-muscle{border:1px solid #3d4d63;border-radius:14px;padding:15px;margin-bottom:15px}.muscle-visual{max-width:300px;margin:auto}.muscle-visual svg{display:block;width:100%;max-height:195px}.muscle-legend{display:flex;gap:15px;justify-content:center;color:#becbdb;font-size:11px;margin:5px 0 10px}.muscle-legend span{display:flex;align-items:center;gap:5px}.primary-dot,.secondary-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#a3e635}.secondary-dot{background:#fbbf24}
+.library-search{display:flex;align-items:center;gap:9px;padding:0 12px;background:#0f1a2b;border:1px solid #46566d;border-radius:10px;color:#a3e635}.library-search input{background:transparent;border:0;outline:0;color:white;width:100%;padding:14px 2px;font:inherit;font-size:14px}
+.library-count{font-size:12px;color:#9caec2}.library-list{display:grid;gap:8px}.library-list button{border:1px solid #384963;border-radius:12px;background:#1b2a40;color:#e9f2fc;padding:13px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.library-list button>span:first-child{display:grid;gap:4px}.library-list strong{font-size:14px}.library-list small{color:#9eaec2;font-size:11px}.library-list button>span:last-child{color:#a3e635;font-size:24px}
+.library-empty{display:flex;align-items:center;gap:8px;font-size:12px;color:#f9db9a;line-height:1.5}
+@media(min-width:700px){.library-overlay{align-items:center}.library-modal{height:min(85vh,850px);border-radius:22px;border-bottom:1px solid #3f5065}}
+@media(max-width:370px){.library-top h2{font-size:18px}.library-top{padding:15px}.library-content{padding:12px}.exercise-name-button{font-size:13px}nav button{font-size:9px}}
