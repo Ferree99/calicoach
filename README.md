@@ -109,3 +109,6 @@ Handstand al muro now uses a locally hosted H.264 clip (720×720, 24 fps, 144 fr
 The Blender source is in the local `CaliCoach_Blender_Starter` project. The rig is a basic adaptation of the free Écorché male model and requires review for additional poses. The clip is a static isometric hold, not an entry/exit demonstration. No shorts are included. The materials match the existing muscle-map colors: primary `#a3e635`, secondary `#fbbf24`.
 
 Only register rendered and verified files in `src/exerciseMedia.js`. Media credits and CC BY-SA 4.0 license are served at `/exercises/credits.txt` and linked in the exercise sheet. This license notice applies to the adapted visual assets.
+
+## Libreria anatomica: primo blocco integrato
+Immagini originali ottimizzate WebP con trasparenza e alternanza automatica ogni 1,9 secondi per Handstand al muro (versione corretta), Pike hold, Push-up classici, Push-up inclinati, Affondi indietro, Squat a tempo, Glute bridge, Glute bridge a una gamba. Ogni nuova scheda contiene anche tavola anatomica fronte/retro con verde CaliCoach. In assenza di immagini controllate gli altri esercizi mantengono il vecchio schema SVG: non confondere un rendering visualmente attraente con una validazione biomeccanica completa. Il modello femminile specifico è ancora in preparazione.
