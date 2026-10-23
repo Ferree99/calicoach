@@ -92,3 +92,11 @@ Nuova voce **Progressi** per Andrea e Patti, calcolata direttamente dallo storic
 - Calendario mensile con navigazione e dettagli selezionabili dei giorni allenati.
 - Le sessioni storiche prive di durata o difficoltà vengono comunque contate; nessun dato mancante viene inventato.
 - Nessuna nuova credenziale, servizio di grafici, chiave API o spesa prevista. Lo storico è separato per profilo.
+
+## v0.8 — Libreria esercizi interattiva
+- Tocca il nome di un esercizio nell'anteprima della scheda o durante il workout per aprire una guida senza interrompere la sessione.
+- Nuova voce **Esercizi** nella navigazione: ricerca per nome o categoria fra 17 movimenti già presenti nei programmi.
+- Ogni guida presenta un manichino vettoriale a **due pose alternate** (con Pausa/Riproduci), una mappa muscolare semplificata, istruzioni, errori comuni, regressioni e progressioni.
+- Le illustrazioni sono **schematiche**, non video di biomeccanica accurata: vanno interpretate insieme alle istruzioni scritte; non sostituiscono supervisione professionale.
+- Se una scheda contiene un esercizio personalizzato non ancora catalogato, l'app apre la ricerca e lo segnala, senza inventare istruzioni.
+- Nessun contenuto remoto, nuova chiave, libreria esterna o modifica al database; dati locali e sincronizzazione Supabase non cambiano.
