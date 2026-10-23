@@ -14,8 +14,8 @@ export default async function handler(req,res){
  const expected=process.env['SYNC_CODE_'+profile.toUpperCase()];
  const provided=req.headers['x-coach-access'];
  if(typeof expected!=='string'||expected.length<12||typeof provided!=='string')return res.status(401).json({error:'Collega il profilo nella sezione Storico → Backup e sincronizzazione.'});
- const a=Buffer.from(provided),b=Buffer.from(expected);
- if(a.length!==b.length||!timingSafeEqual(a,b))return res.status(401).json({error:'Codice del profilo non valido. Ricollega il cloud dalla sezione Storico.'});
+ const receivedBuffer=Buffer.from(provided),expectedBuffer=Buffer.from(expected);
+ if(receivedBuffer.length!==expectedBuffer.length||!timingSafeEqual(receivedBuffer,expectedBuffer))return res.status(401).json({error:'Codice del profilo non valido. Ricollega il cloud dalla sezione Storico.'});
  const size=Number(req.headers['content-length']||0);if(size>MAX_BODY)return res.status(413).json({error:'Richiesta troppo grande'});
  const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
  if(!b||!['Andrea','Patti'].includes(b.profile)||!['chat','analysis'].includes(b.mode)||typeof b.message!=='string'||b.message.length>1600||!Array.isArray(b.plan)||b.plan.length>30)return res.status(400).json({error:'Dati non validi'});
