@@ -83,3 +83,8 @@ nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
 .approved-pagination i{width:7px;height:7px;border-radius:999px;background:#758093}.approved-pagination i.active{background:#a3e635;width:20px}
 .approved-muscles{display:block;width:100%;max-width:450px;height:auto;margin:8px auto 12px;border-radius:11px;background:#fff}
 @media(prefers-reduced-motion:reduce){.approved-stage img{transition:none}}
+
+/* Exercise visual library: two transparent poses in a vertical sprite. */
+.sprite-stage{width:100%;max-width:520px;margin:auto;background-repeat:no-repeat;background-size:100% 200%;background-color:transparent;border:0;border-radius:12px;}
+.approved-sprite{min-width:0;padding:6px 0;}
+.approved-sprite .visual-caveat{text-align:center;}
