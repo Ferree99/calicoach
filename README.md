@@ -83,3 +83,12 @@ La chiave di sincronizzazione viene ricordata solo nel browser del dispositivo; 
 
 ## v0.6.1 — un solo codice per profilo
 Non serve più `COACH_ACCESS_CODE`: il Coach Gemini e il backup Supabase usano lo **stesso codice privato per profilo**, impostato su Vercel come `SYNC_CODE_ANDREA` o `SYNC_CODE_PATTI`. Minimo 12 caratteri, ma usare un codice **casuale e non indovinabile** (meglio 16+). Collega il profilo una sola volta tramite **Storico → Backup e sincronizzazione → Controlla cloud**: dopo un controllo riuscito il codice resta nella memoria locale del browser ed è riutilizzato automaticamente dalla chat AI. In caso di dati cancellati o cambio telefono il codice va reinserito. Su dispositivi condivisi chi ha accesso al browser può usare quel profilo. Il backend Gemini non è pubblico senza autorizzazione: verifica lo stesso segreto sul server.
+
+## v0.7 — Dashboard Progressi
+Nuova voce **Progressi** per Andrea e Patti, calcolata direttamente dallo storico locale/sincronizzato già esistente, senza nuove tabelle Supabase né campi obbligatori.
+- Riepilogo allenamenti totali, ultimi 7 giorni, serie completate, durata media (solo sedute con durata misurata).
+- Grafico degli ultimi 12 risultati per esercizio, scegliendo dal menu. Ogni punto è la migliore serie della seduta; hold e movimenti in secondi sono mostrati separatamente dalle ripetizioni.
+- Record personali per esercizio: miglior serie e, nel dettaglio, miglior totale delle serie nello stesso allenamento.
+- Calendario mensile con navigazione e dettagli selezionabili dei giorni allenati.
+- Le sessioni storiche prive di durata o difficoltà vengono comunque contate; nessun dato mancante viene inventato.
+- Nessuna nuova credenziale, servizio di grafici, chiave API o spesa prevista. Lo storico è separato per profilo.
