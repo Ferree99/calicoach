@@ -1,7 +1,7 @@
 import {timingSafeEqual} from 'node:crypto';
 const allowed=['Andrea','Patti'];
 function validCode(received,expected){
- if(typeof received!=='string'||typeof expected!=='string'||expected.length<24)return false;
+ if(typeof received!=='string'||typeof expected!=='string'||expected.length<12)return false;
  const a=Buffer.from(received),b=Buffer.from(expected);
  return a.length===b.length&&timingSafeEqual(a,b);
 }
@@ -18,7 +18,7 @@ export default async function handler(req,res){
  const profile=req.method==='GET'?req.query.profile:req.body?.profile;
  if(!allowed.includes(profile))return res.status(400).json({error:'Profilo non valido'});
  const code=req.headers['x-sync-code'];
- if(!validCode(code,process.env['SYNC_CODE_'+profile.toUpperCase()]))return res.status(401).json({error:'Codice di sincronizzazione errato o non configurato (minimo 24 caratteri).'});
+ if(!validCode(code,process.env['SYNC_CODE_'+profile.toUpperCase()]))return res.status(401).json({error:'Codice di sincronizzazione errato o non configurato (minimo 12 caratteri).'});
  const origin=req.headers.origin;
  if(origin&&origin!=='https://'+req.headers.host)return res.status(403).json({error:'Origine non consentita'});
  const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;
