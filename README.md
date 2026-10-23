@@ -17,7 +17,7 @@ Web app per allenamenti di calisthenics: due profili, compilazione delle serie, 
    - `COACH_ACCESS_CODE`: passphrase privata lunga **almeno 16 caratteri** e difficile da indovinare, conosciuta solo da Andrea e Patti.
    - `GEMINI_MODEL` (opzionale): un modello effettivamente disponibile nel piano gratuito del tuo account, ad esempio `gemini-3.5-flash-lite` se ancora supportato.
 3. Abilita le variabili sull'ambiente Production ed esegui un nuovo deployment. Non aggiungere mai questi valori al repository e non usare il prefisso `VITE_`.
-4. Apri la scheda **Coach** e inserisci la passphrase nel campo previsto. È conservata solo nella sessione del browser e inviata all'endpoint `/api/coach` per ogni richiesta. Non è un account né una password di accesso all'app.
+4. Apri la scheda **Coach** e inserisci la passphrase nel campo previsto. È conservata solo nel browser del dispositivo e inviata all'endpoint `/api/coach` per ogni richiesta. Non è un account né una password di accesso all'app.
 
 L'endpoint di Vercel controlla origine e passphrase, limita dimensione delle richieste, mantiene la chiave API server-side e gestisce esaurimento della quota AI. Questo **non sostituisce** autenticazione e rate limiting distribuito per un prodotto pubblico: usalo solo privatamente. Il provider può comunque cambiare quote o disponibilità; zero costi non implica API illimitata.
 
@@ -72,11 +72,14 @@ Progetto Supabase indipendente: `ptlvuknbthkbknwvqroa` (Frankfurt). Tabella `pub
 Configura su **Vercel → Project → Settings → Environment Variables**, solo in server environment (NON nomi `VITE_`):
 - `SUPABASE_URL=https://ptlvuknbthkbknwvqroa.supabase.co`
 - `SUPABASE_SERVICE_ROLE_KEY` = legacy service_role key del progetto Supabase, segreta, reperibile dal dashboard API Keys; **NON** incollarla nel client o in chat.
-- `SYNC_CODE_ANDREA` = codice casuale segreto di almeno 24 caratteri
-- `SYNC_CODE_PATTI` = secondo codice casuale, distinto, di almeno 24 caratteri
+- `SYNC_CODE_ANDREA` = codice casuale segreto di almeno 12 caratteri
+- `SYNC_CODE_PATTI` = secondo codice casuale, distinto, di almeno 12 caratteri
 
 Ripubblica su Vercel dopo aver configurato. L'app rimane utilizzabile offline e in locale anche se il backend di sincronizzazione non è pronto.
 
 Nel tab **Storico**, inserisci il codice di sincronizzazione privato del profilo e premi **Controlla cloud**. Se il cloud è vuoto, scegli **Carica dati locali**; se contiene già dati, scegli consapevolmente **Scarica dati cloud** oppure **Carica dati locali** (sovrascrive i dati cloud e richiede conferma). Prima del ripristino viene esportato un backup locale. Dopo la connessione le modifiche al profilo vengono salvate automaticamente in circa 2 secondi. Ogni scrittura usa un numero di revisione: se un altro dispositivo ha scritto nel frattempo, viene bloccata e serve risolvere manualmente il conflitto.
 
-La chiave di sincronizzazione viene ricordata solo nella sessione del browser; a una nuova sessione potrebbe essere richiesto di inserirla di nuovo. Il backup non sincronizza le sessioni workout ancora attive o la chat Gemini locale. La modalità multi-device simultanea è **limitata**: se scatta un conflitto è necessario decidere manualmente quale versione tenere. Nessuna garanzia di merge automatico. Non condividere mai `SUPABASE_SERVICE_ROLE_KEY`.
+La chiave di sincronizzazione viene ricordata solo nel browser del dispositivo; a una nuova sessione potrebbe essere richiesto di inserirla di nuovo. Il backup non sincronizza le sessioni workout ancora attive o la chat Gemini locale. La modalità multi-device simultanea è **limitata**: se scatta un conflitto è necessario decidere manualmente quale versione tenere. Nessuna garanzia di merge automatico. Non condividere mai `SUPABASE_SERVICE_ROLE_KEY`.
+
+## v0.6.1 — un solo codice per profilo
+Non serve più `COACH_ACCESS_CODE`: il Coach Gemini e il backup Supabase usano lo **stesso codice privato per profilo**, impostato su Vercel come `SYNC_CODE_ANDREA` o `SYNC_CODE_PATTI`. Minimo 12 caratteri, ma usare un codice **casuale e non indovinabile** (meglio 16+). Collega il profilo una sola volta tramite **Storico → Backup e sincronizzazione → Controlla cloud**: dopo un controllo riuscito il codice resta nella memoria locale del browser ed è riutilizzato automaticamente dalla chat AI. In caso di dati cancellati o cambio telefono il codice va reinserito. Su dispositivi condivisi chi ha accesso al browser può usare quel profilo. Il backend Gemini non è pubblico senza autorizzazione: verifica lo stesso segreto sul server.
