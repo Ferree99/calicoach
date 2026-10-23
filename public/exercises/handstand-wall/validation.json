@@ -1,0 +1,12 @@
+[
+  {
+    "codec" : "h264",
+    "decodedFrames" : 144,
+    "durationSeconds" : 6,
+    "fps" : 24,
+    "gender" : "male",
+    "height" : 720,
+    "status" : "verified",
+    "width" : 720
+  }
+]
