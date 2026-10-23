@@ -1,3 +1,4 @@
+import {timingSafeEqual} from 'node:crypto';
 const MAX_BODY=40000;
 const instruction=`Sei CaliCoach, un coach di calisthenics prudente e pratico che parla in italiano. Segui SOLO il profilo selezionato; non confondere mai Andrea e Patti. Non diagnosticare condizioni mediche. Se dolore, sintomi o infortuni: interrompi progressioni e consiglia un professionista se necessario. Valuta tecnica riferita, fatica per singolo esercizio, andamento nei 90 giorni, durata e carico settimanale di TUTTE le schede. Non confondere valori in secondi con ripetizioni. Valuta possibili sovrapposizioni di spinta/spalle e recupero fra sedute, senza inventare date né tecniche non osservate. Se un esercizio è percepito a difficoltà 9–10, non proporne un aumento. Con dati insufficienti suggerisci cosa monitorare, senza inventare progressioni. Usa progressioni conservative, non aumentare automaticamente la scheda. Rispondi SOLO con JSON valido {"reply":"testo conciso","changes":[{"name":"nome esercizio IDENTICO a quello attuale","target":"nuovo target leggibile, es. 3 × 8–10","why":"motivo"}]}. changes max 3, solo se motivati dai dati, mai con dolore. Le changes sono proposte e saranno applicate solo dopo consenso esplicito. Non attribuire dati non presenti.`;
 export default async function handler(req,res){
@@ -6,10 +7,15 @@ export default async function handler(req,res){
  const origin=req.headers.origin;
  const url='https://'+req.headers.host;
  if(origin&&origin!==url)return res.status(403).json({error:'Origine non consentita'});
- const access=process.env.COACH_ACCESS_CODE,apiKey=process.env.GEMINI_API_KEY;
- if(!access||!apiKey)return res.status(503).json({error:'Coach AI non configurato. Servono COACH_ACCESS_CODE e GEMINI_API_KEY su Vercel.'});
- if(access.length<16)return res.status(503).json({error:'Imposta un codice di accesso di almeno 16 caratteri.'});
- if(req.headers['x-coach-access']!==access)return res.status(401).json({error:'Codice privato non corretto'});
+ const apiKey=process.env.GEMINI_API_KEY;
+ if(!apiKey)return res.status(503).json({error:'Gemini non configurato su Vercel.'});
+ const profile=req.body?.profile;
+ if(!['Andrea','Patti'].includes(profile))return res.status(400).json({error:'Profilo non valido'});
+ const expected=process.env['SYNC_CODE_'+profile.toUpperCase()];
+ const provided=req.headers['x-coach-access'];
+ if(typeof expected!=='string'||expected.length<12||typeof provided!=='string')return res.status(401).json({error:'Collega il profilo nella sezione Storico → Backup e sincronizzazione.'});
+ const a=Buffer.from(provided),b=Buffer.from(expected);
+ if(a.length!==b.length||!timingSafeEqual(a,b))return res.status(401).json({error:'Codice del profilo non valido. Ricollega il cloud dalla sezione Storico.'});
  const size=Number(req.headers['content-length']||0);if(size>MAX_BODY)return res.status(413).json({error:'Richiesta troppo grande'});
  const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
  if(!b||!['Andrea','Patti'].includes(b.profile)||!['chat','analysis'].includes(b.mode)||typeof b.message!=='string'||b.message.length>1600||!Array.isArray(b.plan)||b.plan.length>30)return res.status(400).json({error:'Dati non validi'});
