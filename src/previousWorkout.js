@@ -34,7 +34,7 @@ export function getPreviousWorkout(profile,plan){
  const names=new Map((Array.isArray(plan)?plan:[]).map(row=>[row[0],row[1]]));
  return {
   id:original.id,
-  date:'2026-10-21T12:00:00Z',
+  date:'2026-10-21',
   datePrecision:'day',
   planId:'A',
   source:'historical-manual-import',
