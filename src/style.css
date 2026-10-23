@@ -88,3 +88,7 @@ nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
 .sprite-stage{width:100%;max-width:520px;margin:auto;background-repeat:no-repeat;background-size:100% 200%;background-color:transparent;border:0;border-radius:12px;}
 .approved-sprite{min-width:0;padding:6px 0;}
 .approved-sprite .visual-caveat{text-align:center;}
+
+/* All approved artwork uses its alpha channel, including the corrected handstand. */
+.approved-stage{background:transparent;border:0;}
+.approved-stage img{object-fit:contain;}
