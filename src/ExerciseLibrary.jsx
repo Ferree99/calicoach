@@ -3,11 +3,12 @@ import{X,Search,Info}from'lucide-react';
 import{exercises,findExercise}from './exerciseLibrary.js';
 import {MusclesDiagram}from './ExerciseVisual.jsx';
 import ExerciseMedia from './ExerciseMedia.jsx';
+import {illustrationFor} from './approvedIllustrations.js';
 function InfoDetail({exercise,profile}){
  return <div className="exercise-info">
  <div className="exercise-category">{exercise.category}</div>
  <ExerciseMedia exercise={exercise} profile={profile}/>
- <div className="library-muscle"><h3>Muscoli coinvolti</h3>{exercise.name==="Handstand al muro"?<img className="approved-muscles" src="/exercises/handstand-wall/approved-muscles.webp" alt="Manichino anatomico in piedi, vista frontale e posteriore, con spalle, tricipiti e stabilizzatori del tronco evidenziati in verde"/>:<MusclesDiagram exercise={exercise}/>}<p><strong>Principali:</strong> {exercise.primary.join(', ')}</p><p><strong>Secondari:</strong> {exercise.secondary.join(', ')}</p></div>
+ <div className="library-muscle"><h3>Muscoli coinvolti</h3>{exercise.name==="Handstand al muro"?<img className="approved-muscles" src="/exercises/handstand-wall/approved-muscles.webp" alt="Manichino anatomico in piedi, vista frontale e posteriore, con spalle, tricipiti e stabilizzatori del tronco evidenziati in verde"/>:illustrationFor(exercise.name)?<img className="approved-muscles" src={illustrationFor(exercise.name).muscles} alt={"Muscoli coinvolti in "+exercise.name+": vista frontale e posteriore del modello anatomico"} loading="lazy"/>:<MusclesDiagram exercise={exercise}/>}<p><strong>Principali:</strong> {exercise.primary.join(', ')}</p><p><strong>Secondari:</strong> {exercise.secondary.join(', ')}</p></div>
  <section><h3>Come si esegue</h3><ol>{exercise.steps.map((step,i)=><li key={i}>{step}</li>)}</ol></section>
  <section><h3>Errori comuni</h3><ul>{exercise.mistakes.map((step,i)=><li key={i}>{step}</li>)}</ul></section>
  <section><h3>Varianti</h3><p><strong>Più semplice:</strong> {exercise.easier.join(', ')}</p><p><strong>Più difficile:</strong> {exercise.harder.join(', ')}</p></section>
