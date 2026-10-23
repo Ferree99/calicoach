@@ -73,3 +73,13 @@ nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
 .anatomy-credits a{color:var(--muscle-primary);text-underline-offset:3px}
 .anatomy-unavailable{font-size:12px!important;color:#c9d5e4!important;line-height:1.5;background:#1b2a40;border:1px solid #3b4c62;border-radius:10px;padding:12px}
 .primary-dot{background:var(--muscle-primary)}.secondary-dot{background:var(--muscle-secondary)}
+
+/* Approved handstand phase imagery (CaliCoach lime, responsive mobile) */
+.approved-stage{position:relative;aspect-ratio:425/887;max-height:440px;max-width:100%;margin:auto;overflow:hidden;background:#f9fafb;border:1px solid #45566a;border-radius:14px;}
+.approved-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .25s ease-in-out;}
+.approved-stage img.visible{opacity:1;visibility:visible;}
+.approved-label{position:absolute;left:12px;bottom:10px;background:#172438dd;color:#e8f1ff;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.approved-pagination{display:flex;justify-content:center;gap:7px;margin:12px 0 4px}
+.approved-pagination i{width:7px;height:7px;border-radius:999px;background:#758093}.approved-pagination i.active{background:#a3e635;width:20px}
+.approved-muscles{display:block;width:100%;max-width:450px;height:auto;margin:8px auto 12px;border-radius:11px;background:#fff}
+@media(prefers-reduced-motion:reduce){.approved-stage img{transition:none}}
