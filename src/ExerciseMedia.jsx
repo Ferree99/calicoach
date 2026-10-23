@@ -14,6 +14,26 @@ function useReducedMotion() {
   return reduced;
 }
 
+
+function ApprovedHandstand({profile}){
+ const reduced=useReducedMotion();
+ const [step,setStep]=useState(0);
+ const [playing,setPlaying]=useState(!reduced);
+ useEffect(()=>setPlaying(!reduced),[reduced]);
+ useEffect(()=>{if(!playing)return;const id=setInterval(()=>setStep(n=>(n+1)%2),1900);return()=>clearInterval(id)},[playing]);
+ const images=['/exercises/handstand-wall/approved-phase-1.webp','/exercises/handstand-wall/approved-phase-2.webp'];
+ return <div className="visual-block approved-handstand">
+   <div className="approved-stage" aria-label="Dimostrazione in due fasi della verticale al muro">
+     {images.map((src,i)=><img key={src} src={src} alt={i===0?'Fase 1: entrata controllata verso la verticale al muro':'Fase 2: verticale al muro con braccia estese e piedi appoggiati'} className={step===i?'visible':''} aria-hidden={step!==i} draggable="false"/>)}
+     <span className="approved-label">{step===0?'FASE 1 · ENTRATA':'FASE 2 · TENUTA'}</span>
+   </div>
+   <div className="approved-pagination" aria-hidden="true"><i className={step===0?'active':''}/><i className={step===1?'active':''}/></div>
+   <div className="visual-controls"><button type="button" onClick={()=>setPlaying(p=>!p)}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?'Pausa':'Riproduci'}</button><button type="button" onClick={()=>{setStep(0);setPlaying(false)}}><RotateCcw size={15}/> Dall’inizio</button></div>
+   <p className="visual-caveat">Due fasi illustrate, non un video continuo. Mantieni spalle attive e addome contratto; prepara la verticale in sicurezza.</p>
+   {profile==='Patti'&&<p className="visual-caveat">La versione con manichino femminile non è ancora disponibile; questa illustrazione mostra il modello maschile.</p>}
+ </div>;
+}
+
 function AnatomyVideo({exercise, media, variant, onError}) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -69,6 +89,7 @@ function AvailableMedia({exercise, profile}) {
 }
 
 export default function ExerciseMedia({exercise, profile}) {
+  if(exercise.name==='Handstand al muro')return <ApprovedHandstand profile={profile}/>;
   if (!exerciseMedia[exercise.name]) return <ExerciseVisual exercise={exercise}/>;
   return <AvailableMedia key={`${exercise.name}-${profile}`} exercise={exercise} profile={profile}/>;
 }
