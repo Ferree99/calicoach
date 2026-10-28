@@ -92,3 +92,24 @@ nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
 /* All approved artwork uses its alpha channel, including the corrected handstand. */
 .approved-stage{background:transparent;border:0;}
 .approved-stage img{object-fit:contain;}
+
+/* Floating workout timer tray, always above the bottom navigation */
+.app:has(~ .workout-tray){padding-bottom:205px}
+.workout-tray{position:fixed;z-index:70;left:50%;bottom:calc(67px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(634px,calc(100vw - 18px));background:#1a293e;box-shadow:0 -6px 30px #050b18bb;border:1px solid #5b7650;border-radius:16px;color:#edf6ff;padding:10px 12px;line-height:1.2}
+.workout-tray-top{display:flex;align-items:center;gap:10px;min-height:55px}
+.tray-timer{flex:1;min-width:0}
+.tray-caption{display:flex;align-items:center;gap:4px;color:#aebdd0;font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.tray-timer-line{display:flex;align-items:center;gap:8px}
+.tray-timer-line strong{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:25px;line-height:1.2;letter-spacing:.3px}
+.tray-timer-line strong.tray-rest-running{color:#a3e635}
+.tray-action,.tray-expand{display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #4d6073;border-radius:10px;background:#304158;color:#e8f2fd;width:35px;height:35px;padding:0}
+.tray-action:active,.tray-expand:active{background:#3c5269}
+.tray-expand{width:28px;height:34px;border:0;background:transparent;color:#a3e635}
+.tray-separator{height:42px;width:1px;background:#465669}
+.workout-tray-more{padding-top:11px;margin-top:7px;border-top:1px solid #42536a;display:grid;gap:9px}
+.workout-tray-more>span{font-size:11px;color:#bac7d8}
+.tray-rest-options{display:flex;gap:8px}
+.tray-rest-options button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:36px;border:1px solid #495971;border-radius:9px;background:#27374b;color:#f1f5fc;font-size:12px}
+.tray-rest-options button.selected{background:#334d2b;border-color:#a3e635;color:#dcffb9}
+.workout-tray-more small{font-size:10px;color:#9eafc2;line-height:1.4}
+@media(max-width:380px){.workout-tray{padding:9px 8px;width:calc(100vw - 10px)}.workout-tray-top{gap:5px}.tray-caption{font-size:9px}.tray-timer-line{gap:4px}.tray-timer-line strong{font-size:21px}.tray-action{width:30px;height:32px}.tray-expand{width:23px}}
