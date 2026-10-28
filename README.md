@@ -112,3 +112,18 @@ Only register rendered and verified files in `src/exerciseMedia.js`. Media credi
 
 ## Libreria anatomica: primo blocco integrato
 Immagini originali ottimizzate WebP con trasparenza e alternanza automatica ogni 1,9 secondi per Handstand al muro (versione corretta), Pike hold, Push-up classici, Push-up inclinati, Affondi indietro, Squat a tempo, Glute bridge, Glute bridge a una gamba. Ogni nuova scheda contiene anche tavola anatomica fronte/retro con verde CaliCoach. In assenza di immagini controllate gli altri esercizi mantengono il vecchio schema SVG: non confondere un rendering visualmente attraente con una validazione biomeccanica completa. Il modello femminile specifico è ancora in preparazione.
+
+## Exercise illustration licensing (RepDB)
+
+CaliCoach incorporates 25 original flat exercise WebP illustrations from the **RepDB free-tier exercise dataset**.
+
+**Exercise data by [RepDB (repdb.co)](https://repdb.co/).**
+
+Source: https://github.com/RepDB/exercise-dataset
+License: https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md
+
+These images are included for **in-app use only**, with required attribution. They may not be redistributed, repackaged, or exposed as a standalone dataset/API, and may not be used as generative-AI inputs. Images remain the property of their respective rights holders. The public/exercises/repdb directory is shipped as part of the app, not a separate asset distribution.
+
+The free dataset currently provides static WebP frames, not a 3D animation nor an anatomical 3D muscle map; for holds it offers a single frame. CaliCoach shows its existing explanatory muscle-group names instead.
+
+Exact matches are used when possible. The Pike hold image depicts a related downward-dog hold; Affondi statici uses the isometric split-squat hold as a positioning reference; Squat a tempo uses pause squat to illustrate positions. Handstand al muro and Reverse snow angels retain original CaliCoach representations because no exact RepDB free image was found.
