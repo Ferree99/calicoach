@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Play, Pause, RotateCcw} from 'lucide-react';
 import ExerciseVisual from './ExerciseVisual.jsx';
 import {illustrationFor} from './approvedIllustrations.js';
+import {repdbExercise} from './repdbExercises.js';
 import {exerciseMedia, getExerciseMedia} from './exerciseMedia.js';
 
 function useReducedMotion() {
@@ -15,6 +16,23 @@ function useReducedMotion() {
   return reduced;
 }
 
+
+function RepDBIllustration({exercise}){
+ const item=repdbExercise(exercise.name);
+ const reduced=useReducedMotion();
+ const [step,setStep]=useState(0);
+ const [playing,setPlaying]=useState(!reduced&&item.images.length>1);
+ useEffect(()=>setPlaying(!reduced&&item.images.length>1),[reduced,item.images.length]);
+ useEffect(()=>{if(!playing||item.images.length<2)return;const id=setInterval(()=>setStep(n=>(n+1)%item.images.length),1900);return()=>clearInterval(id)},[playing,item.images.length]);
+ return <div className="visual-block repdb-block">
+    <div className="repdb-stage">
+      <img key={item.images[step]} src={item.images[step]} alt={exercise.name+': '+(item.images.length===1?'posizione illustrata':step===0?'posizione iniziale':'posizione finale')} draggable="false" loading="eager"/>
+    </div>
+    {item.images.length>1&&<><div className="approved-pagination" aria-hidden="true"><i className={step===0?'active':''}/><i className={step===1?'active':''}/></div><div className="visual-controls"><button type="button" onClick={()=>setPlaying(p=>!p)}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?'Pausa':'Riproduci'}</button><button type="button" onClick={()=>{setStep(0);setPlaying(false)}}><RotateCcw size={15}/> Dall’inizio</button></div></>}
+    <p className="visual-caveat">{item.note|| (item.hold?'Posizione di tenuta: mantienila con controllo e senza trattenere il respiro.':'Due pose indicative: segui i passaggi descritti sotto per eseguire il movimento.')}</p>
+    <p className="repdb-attribution">Illustrazioni: <a href="https://repdb.co/" target="_blank" rel="noopener noreferrer">RepDB</a></p>
+  </div>
+}
 
 function ApprovedHandstand({profile}){
  const reduced=useReducedMotion();
@@ -105,6 +123,7 @@ function AvailableMedia({exercise, profile}) {
 }
 
 export default function ExerciseMedia({exercise, profile}) {
+  if(repdbExercise(exercise.name))return <RepDBIllustration key={exercise.name} exercise={exercise}/>;
   if(exercise.name==='Handstand al muro')return <ApprovedHandstand profile={profile}/>;
   if(illustrationFor(exercise.name))return <ApprovedSprite key={exercise.name} exercise={exercise} profile={profile}/>;
   if (!exerciseMedia[exercise.name]) return <ExerciseVisual exercise={exercise}/>;
