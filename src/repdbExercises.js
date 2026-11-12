@@ -18,7 +18,10 @@ const entries={
  'Hollow body hold':{id:'hollow-body-hold',hold:true},
  'Dead bug':{id:'dead-bug'},
  'Side plank':{id:'side-plank',hold:true},
- 'Bird dog':{id:'bird-dog'}
+ 'Bird dog':{id:'bird-dog'},
+ 'Bridge con elastico':{id:'banded-glute-bridge',note:'Mantieni il miniband appena sopra le ginocchia e spingi leggermente verso l’esterno per tutta la salita.'},
+ 'Clamshell con elastico':{id:'banded-clamshell',note:'Tieni i talloni uniti e il bacino fermo; apri il ginocchio superiore senza ruotare il busto.'},
+ 'The Hundred':{files:['the-hundred-reference-start.webp','the-hundred-reference-peak.webp'],note:'Grafica di riferimento per la flessione controllata del busto: nel Hundred porta le gambe in tabletop e mantieni le braccia distese mentre esegui i piccoli battiti descritti nelle istruzioni.'}
 };
-export const repdbExercise=(name)=>{const item=entries[name];if(!item)return null;const p=base+item.id;return {...item,images:item.hold?[p+'-main.webp']:[p+'-start.webp',p+'-peak.webp']}};
+export const repdbExercise=(name)=>{const item=entries[name];if(!item)return null;const p=item.id?base+item.id:null;const images=item.files?item.files.map(file=>base+file):item.hold?[p+'-main.webp']:[p+'-start.webp',p+'-peak.webp'];return {...item,images}};
 export const repdbCredit='Exercise illustrations by RepDB (repdb.co)';
