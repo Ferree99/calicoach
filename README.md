@@ -95,7 +95,7 @@ Nuova voce **Progressi** per Andrea e Patti, calcolata direttamente dallo storic
 
 ## v0.8 — Libreria esercizi interattiva
 - Tocca il nome di un esercizio nell'anteprima della scheda o durante il workout per aprire una guida senza interrompere la sessione.
-- Nuova voce **Esercizi** nella navigazione: ricerca per nome o categoria fra 17 movimenti già presenti nei programmi.
+- Nuova voce **Esercizi** nella navigazione: ricerca per nome o categoria fra 20 movimenti già presenti nei programmi.
 - Ogni guida presenta un manichino vettoriale a **due pose alternate** (con Pausa/Riproduci), una mappa muscolare semplificata, istruzioni, errori comuni, regressioni e progressioni.
 - Le illustrazioni sono **schematiche**, non video di biomeccanica accurata: vanno interpretate insieme alle istruzioni scritte; non sostituiscono supervisione professionale.
 - Se una scheda contiene un esercizio personalizzato non ancora catalogato, l'app apre la ricerca e lo segnala, senza inventare istruzioni.
@@ -134,5 +134,6 @@ Exact matches are used when possible. The Pike hold image depicts a related down
 - Ogni modifica distingue esercizio precedente, nuovo esercizio e prescrizione. Il nome non viene più scritto nel campo serie/target.
 - **Approva proposte** sostituisce davvero la riga della scheda (nome + target); rifiutare lascia il programma invariato. Le proposte mostrano un collegamento per aprire prima la guida del nuovo esercizio.
 - Aggiunti **Bridge con elastico**, **The Hundred** e **Clamshell con elastico** con istruzioni, muscoli, errori comuni, regressioni e progressioni.
-- Le tre nuove guide hanno illustrazioni vettoriali specifiche a due fasi; il verde indica il miniband. Sono schemi didattici, non riprese video né una validazione biomeccanica individuale.
+- Le tre nuove guide hanno illustrazioni vettoriali specifiche a due fasi; il verde indica il miniband.
+- Le schede locali e i dati ripristinati dal cloud migrano automaticamente le vecchie proposte che erano state salvate per errore come testo nel target (Bridge con elastico, The Hundred, Clamshell con elastico), assegnando una prescrizione iniziale prudente. Sono schemi didattici, non riprese video né una validazione biomeccanica individuale.
 - Le proposte AI restano subordinate all'approvazione e non modificano lo storico degli allenamenti già registrati.
