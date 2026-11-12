@@ -31,11 +31,20 @@ export default async function handler(req,res){
  const payload={profile:b.profile,mode:b.mode,currentPlan:planId,plan:safePlan,exerciseCatalog:safeCatalog,context,messages,message:b.message};
  const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),18000);
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  try{
-  const requestModel=selected=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(selected)+':generateContent',{
-   method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
-   body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:JSON.stringify(payload)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.35,maxOutputTokens:2200}})
-  });
+  const requestModel=async selected=>{
+   let response;
+   for(let attempt=0;attempt<3;attempt++){
+    response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(selected)+':generateContent',{
+     method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+     body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:JSON.stringify(payload)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.35,maxOutputTokens:2200}})
+    });
+    if(![500,502,503,504].includes(response.status)||attempt===2)return response;
+    await wait(attempt===0?350:800);
+   }
+   return response;
+  };
   let result=await requestModel(model);
   let usedModel=model;
   if(result.status===404&&model!=='gemini-3.5-flash-lite'){
@@ -43,11 +52,12 @@ export default async function handler(req,res){
     result=await requestModel(usedModel);
   }
   if(!result.ok){
-    if(result.status===429)return res.status(429).json({error:'Quota Gemini esaurita o limite di frequenza raggiunto. Riprova quando si rinnova.'});
+    if(result.status===429)return res.status(429).json({error:'Limite Gemini raggiunto. Attendi il rinnovo della quota o riprova più tardi.'});
     if(result.status===404)return res.status(502).json({error:'Modello Gemini non disponibile per questa chiave ('+usedModel+'). Controlla i modelli disponibili in AI Studio.'});
     if(result.status===400)return res.status(502).json({error:'Richiesta non supportata dal modello Gemini ('+usedModel+').'});
     if(result.status===401||result.status===403)return res.status(502).json({error:'Chiave Gemini non autorizzata o API non abilitata sul progetto Google.'});
-    return res.status(502).json({error:'Provider Gemini non disponibile ('+result.status+').'});
+    if([500,502,503,504].includes(result.status))return res.status(503).json({error:'Gemini è temporaneamente non disponibile ('+result.status+'). Ho già riprovato automaticamente: attendi un minuto e premi «Riprova».'});
+    return res.status(502).json({error:'Errore del provider Gemini ('+result.status+').'});
   }
   const j=await result.json();const raw=j?.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   let parsed;try{parsed=JSON.parse(raw)}catch{return res.status(502).json({error:'Risposta AI non valida'})}
@@ -66,5 +76,5 @@ export default async function handler(req,res){
   const relevant=context.recent.filter(h=>h?.planId===planId).slice(0,2);
   const symptom=relevant.some(h=>/dolor|infortun|vertigin|fitta|formicol|male alla|male al/i.test(h?.note||'')||h?.results?.some(r=>Number(r?.difficulty)>=9));
   return res.status(200).json({reply:String(parsed.reply||'Analisi completata.').slice(0,3000),changes:symptom?[]:changes});
- }catch(e){return res.status(502).json({error:e.name==='AbortError'?'Tempo massimo AI superato':'Impossibile contattare il provider AI'})}finally{clearTimeout(timeout)}
+ }catch(e){return res.status(503).json({error:e.name==='AbortError'?'Gemini non ha risposto entro il tempo massimo. Riprova tra poco.':'Impossibile contattare Gemini in questo momento. Riprova tra poco.'})}finally{clearTimeout(timeout)}
 }
