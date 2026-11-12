@@ -36,11 +36,13 @@ export default async function handler(req,res){
   const requestModel=async selected=>{
    let response;
    for(let attempt=0;attempt<3;attempt++){
-    response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(selected)+':generateContent',{
-     method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
-     body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:JSON.stringify(payload)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.35,maxOutputTokens:2200}})
-    });
-    if(![500,502,503,504].includes(response.status)||attempt===2)return response;
+    try{
+     response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(selected)+':generateContent',{
+      method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+      body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:JSON.stringify(payload)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.35,maxOutputTokens:2200}})
+     });
+     if(![500,502,503,504].includes(response.status)||attempt===2)return response;
+    }catch(error){if(controller.signal.aborted||attempt===2)throw error}
     await wait(attempt===0?350:800);
    }
    return response;
@@ -48,6 +50,9 @@ export default async function handler(req,res){
   let result=await requestModel(model);
   let usedModel=model;
   if(result.status===404&&model!=='gemini-3.5-flash-lite'){
+    usedModel='gemini-3.5-flash-lite';
+    result=await requestModel(usedModel);
+  }else if([500,502,503,504].includes(result.status)&&model!=='gemini-3.5-flash-lite'){
     usedModel='gemini-3.5-flash-lite';
     result=await requestModel(usedModel);
   }
