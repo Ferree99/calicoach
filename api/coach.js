@@ -53,13 +53,15 @@ export default async function handler(req,res){
   let parsed;try{parsed=JSON.parse(raw)}catch{return res.status(502).json({error:'Risposta AI non valida'})}
   const currentTargets=new Map(safePlan.map(x=>[x[0],x[1]]));
   const catalogNames=new Set(safeCatalog.map(x=>x.name));
+  const plannedNames=new Set(safePlan.map(x=>x[0]));
   const seenPrevious=new Set();
+  const seenNext=new Set();
   const changes=Array.isArray(parsed.changes)?parsed.changes.slice(0,5).filter(c=>{
    if(!c||typeof c.previousName!=='string'||typeof c.previousTarget!=='string'||typeof c.name!=='string'||typeof c.target!=='string'||typeof c.why!=='string')return false;
    if(!currentTargets.has(c.previousName)||currentTargets.get(c.previousName)!==c.previousTarget||seenPrevious.has(c.previousName))return false;
    if(!c.name.trim()||c.name.length>80||!c.target.trim()||c.target.length>80||c.why.length>500)return false;
-   if(c.name!==c.previousName&&!catalogNames.has(c.name))return false;
-   seenPrevious.add(c.previousName);return true;
+   if(c.name!==c.previousName&&(!catalogNames.has(c.name)||plannedNames.has(c.name)||seenNext.has(c.name)))return false;
+   seenPrevious.add(c.previousName);if(c.name!==c.previousName)seenNext.add(c.name);return true;
   }).map(c=>({previousName:c.previousName,previousTarget:c.previousTarget,name:c.name,target:c.target,why:c.why.slice(0,300)})):[];
   const relevant=context.recent.filter(h=>h?.planId===planId).slice(0,2);
   const symptom=relevant.some(h=>/dolor|infortun|vertigin|fitta|formicol|male alla|male al/i.test(h?.note||'')||h?.results?.some(r=>Number(r?.difficulty)>=9));
