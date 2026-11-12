@@ -141,7 +141,7 @@ Exact matches are used when possible. The Pike hold image depicts a related down
 
 ## v1.0 — progressioni coordinate, schede esercizio e recuperi automatici
 - Le sostituzioni approvate dal Coach si propagano alle schede A/B/C dello stesso profilo: Andrea e Patti restano completamente separati. Le progressioni con lo stesso esercizio aggiornano anche le altre schede quando condividono la stessa prescrizione.
-- Anche una sostituzione manuale singola dal tasto Modifica della scheda aggiorna il nome dell'esercizio nelle altre schede dello stesso profilo, mantenendo i target già impostati.
+- Anche le sostituzioni manuali dal tasto Modifica della scheda si propagano alle altre schede dello stesso profilo quando l'ordine delle righe consente di riconoscere senza ambiguità gli esercizi sostituiti; i target già impostati restano distinti. Le modifiche di target si propagano alle righe con la stessa prescrizione.
 - Le guide degli esercizi ora concentrano illustrazione, muscoli coinvolti e istruzioni in un'unica sezione. Sotto appare l'andamento basato sullo storico reale: grafico, ultimo risultato, record e nota sulla tendenza. Rimossi errori comuni e varianti dalla vista principale.
 - Bridge con elastico e Clamshell con elastico usano le illustrazioni RepDB specifiche. The Hundred e Reverse snow angels, non presenti con una grafica adeguata nel catalogo gratuito, hanno ora illustrazioni vettoriali originali in due fasi, nello stile flat delle altre immagini dell'app.
 - Il recupero parte automaticamente dopo ogni serie completata e usa una durata suggerita per tipologia di esercizio. I controlli manuali 60/90/120 secondi restano disponibili; «Azzera» ripristina il calcolo automatico. Il pannello flottante non è stato modificato.
