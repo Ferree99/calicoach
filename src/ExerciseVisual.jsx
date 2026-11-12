@@ -40,11 +40,21 @@ const P={
  birddog:[
  {h:[222,115],s:[192,120],e:[197,148],w:[196,175],hip:[136,115],k:[135,149],a:[140,175],w2:[254,96],a2:[83,116]},
  {h:[222,125],s:[192,127],e:[196,151],w:[196,175],hip:[136,128],k:[138,148],a:[140,175],w2:[243,125],a2:[94,148]}]
+
+ pilatesBridgeBand:[
+ {h:[78,149],s:[102,148],e:[100,173],w:[91,177],hip:[165,158],k:[202,143],a:[234,176]},
+ {h:[78,149],s:[102,148],e:[100,173],w:[91,177],hip:[165,119],k:[202,136],a:[234,176]}],
+ pilatesHundred:[
+ {h:[60,126],s:[88,139],e:[108,158],w:[130,166],hip:[164,164],k:[198,130],a:[235,99],k2:[194,138],a2:[231,112],w2:[132,174]},
+ {h:[60,126],s:[88,139],e:[108,151],w:[130,158],hip:[164,164],k:[198,130],a:[235,99],k2:[194,138],a2:[231,112],w2:[132,165]}],
+ pilatesClamshellBand:[
+ {h:[58,82],s:[88,99],e:[91,128],w:[108,145],hip:[154,125],k:[190,139],a:[224,158],k2:[194,153],a2:[224,160],w2:[110,151]},
+ {h:[58,82],s:[88,99],e:[91,128],w:[108,145],hip:[154,125],k:[178,91],a:[224,158],k2:[194,153],a2:[224,160],w2:[110,151]}]
 };
 const muscleShapes={
  Petto:{x:150,y:65},Spalle:{x:136,y:62},Tricipiti:{x:130,y:95},Core:{x:150,y:98},Addome:{x:150,y:102},Obliqui:{x:137,y:107},
  Schiena:{x:150,y:85},Trapezio:{x:150,y:57},Glutei:{x:151,y:127},Quadricipiti:{x:142,y:147},Femorali:{x:163,y:148},
- 'Flessori dell’anca':{x:140,y:120}
+ 'Flessori dell’anca':{x:140,y:120},'Gluteo medio':{x:140,y:127},Adduttori:{x:151,y:145},'Trasverso dell’addome':{x:151,y:105},'Rotatori esterni dell’anca':{x:165,y:125}
 };
 function Figure({pose}){
  const line=(a,b,id,width=11)=><line key={id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#e2e9f2" strokeWidth={width} strokeLinecap="round"/>;
@@ -57,18 +67,27 @@ function Figure({pose}){
 export default function ExerciseVisual({exercise}){
  const [frame,setFrame]=useState(0),[playing,setPlaying]=useState(true);
  const poses=P[exercise.motion]||P.pushup;
+ const labels={
+  pilatesBridgeBand:['PARTENZA','PONTE'],
+  pilatesHundred:['PREPARAZIONE','100 BATTITI'],
+  pilatesClamshellBand:['GINOCCHIA CHIUSE','APERTURA']
+ };
+ const frameLabel=labels[exercise.motion]?.[frame]||(frame?'POSIZIONE 2':'POSIZIONE 1');
  useEffect(()=>{setFrame(0);setPlaying(true)},[exercise.motion]);
  useEffect(()=>{if(!playing)return;const id=setInterval(()=>setFrame(f=>1-f),1200);return()=>clearInterval(id)},[playing,exercise.motion]);
- return <div className="visual-block"><div className="mannequin-stage"><svg viewBox="0 0 320 200" role="img" aria-label={'Manichino schematico: posizione '+(frame===0?'iniziale':'finale')+' di '+exercise.name}>
+ return <div className="visual-block"><div className="mannequin-stage"><svg viewBox="0 0 320 200" role="img" aria-label={'Illustrazione schematica: '+frameLabel.toLowerCase()+' di '+exercise.name}>
  <rect x="0" y="0" width="320" height="200" fill="#112033" rx="14"/>
  <path d="M18 179 H302" stroke="#45576c" strokeWidth="2" strokeDasharray="6 6"/>
  {exercise.motion==='handstand'&&<path d="M205 6 V180" stroke="#60758b" strokeWidth="6"/>}
  {exercise.motion==='incline'&&<path d="M175 119 H268" stroke="#64788b" strokeWidth="7"/>}
+ {exercise.motion==='pilatesBridgeBand'&&<path d={frame===0?'M181 150 Q194 143 208 146':'M181 130 Q194 124 208 132'} fill="none" stroke="#a3e635" strokeWidth="6" strokeLinecap="round"/>}
+ {exercise.motion==='pilatesClamshellBand'&&<path d={frame===0?'M184 139 Q198 135 211 145':'M177 108 Q196 115 211 145'} fill="none" stroke="#a3e635" strokeWidth="6" strokeLinecap="round"/>}
  <Figure pose={poses[frame]}/>
- <text x="16" y="21" fontSize="11" fill="#b2c8dc">{frame?'POSIZIONE 2':'POSIZIONE 1'}</text>
+ <text x="16" y="21" fontSize="11" fill="#b2c8dc">{frameLabel}</text>
+ {(exercise.motion==='pilatesBridgeBand'||exercise.motion==='pilatesClamshellBand')&&<text x="238" y="21" fontSize="9" fill="#a3e635">MINIBAND</text>}
  </svg></div>
  <div className="visual-controls"><button onClick={()=>setPlaying(v=>!v)}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?'Pausa':'Riproduci'}</button><button onClick={()=>{setFrame(0);setPlaying(false)}}><RotateCcw size={15}/> Inizio</button></div>
- <p className="visual-caveat">Animazione schematica a due pose: usala come orientamento, non come riferimento biomeccanico preciso.</p>
+ <p className="visual-caveat">{exercise.motion.startsWith('pilates')?'Illustrazione Pilates in due fasi. La linea verde indica il miniband negli esercizi con elastico; esegui il movimento lentamente e senza compensi.':'Animazione schematica a due pose: usala come orientamento, non come riferimento biomeccanico preciso.'}</p>
  </div>;
 }
 export function MusclesDiagram({exercise}){
