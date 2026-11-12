@@ -64,7 +64,7 @@ function ApprovedSprite({exercise,profile}){
    <div className="sprite-stage" style={{aspectRatio:item.ratio,backgroundImage:`url("${item.motion}")`,backgroundPosition:step===0?'center top':'center bottom'}} role="img" aria-label={exercise.name+': '+(step===0?'prima':'seconda')+' posizione'}/>
    <div className="approved-pagination" aria-hidden="true"><i className={step===0?'active':''}/><i className={step===1?'active':''}/></div>
    <div className="visual-controls"><button type="button" onClick={()=>setPlaying(p=>!p)}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?'Pausa':'Riproduci'}</button><button type="button" onClick={()=>{setStep(0);setPlaying(false)}}><RotateCcw size={15}/> Dall’inizio</button></div>
-   <p className="visual-caveat">{item.staticHold?'Due viste indicative della stessa tenuta isometrica.':'Due posizioni illustrative alternate automaticamente; non sono una ripresa del movimento continuo.'}{profile==='Patti'?' Il modello femminile dedicato non è ancora disponibile.':''}</p>
+   <p className="visual-caveat">{item.note|| (item.staticHold?'Due viste indicative della stessa tenuta isometrica.':'Due posizioni illustrative alternate automaticamente; non sono una ripresa del movimento continuo.')}{profile==='Patti'&&item.slug?' Il modello femminile dedicato non è ancora disponibile.':''}</p>
  </div>;
 }
 
