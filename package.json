@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run test:media && vite build",
     "preview": "vite preview",
     "test:media": "node scripts/check-exercise-media.mjs"
   },
