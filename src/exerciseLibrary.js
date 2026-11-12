@@ -28,7 +28,7 @@ entry('Bridge con elastico','Pilates · Glutei','pilatesBridgeBand',['Glutei','G
  "Caricare il movimento sulle punte dei piedi invece che sui talloni"
 ],['Glute bridge senza elastico','Bridge con escursione ridotta'],['Bridge con elastico e pausa di 3 secondi','Bridge march alternato']),
 entry('The Hundred','Pilates · Core','pilatesHundred',['Addome','Trasverso dell’addome'],['Flessori dell’anca','Spalle'],[
- "Sdraiati supina, porta le ginocchia in posizione tabletop (circa 90 gradi) e distendi le braccia lungo i fianchi.",
+ "Sdraiati sulla schiena, porta le ginocchia in posizione tabletop (circa 90 gradi) e distendi le braccia lungo i fianchi.",
  "Espira e solleva testa e parte alta delle spalle quanto basta per guardare verso le ginocchia; se senti tensione al collo, tieni la testa appoggiata.",
  "Esegui piccoli battiti delle braccia verso l'alto e il basso. Inspira per 5 battiti ed espira per 5, mantenendo stabile il tronco e la zona lombare."
 ],[
