@@ -17,6 +17,35 @@ entry('Dead bug','Core','deadbug',['Addome'],['Flessori dell’anca'],['Sdraiati
 entry('Reverse snow angels','Schiena','angel',['Schiena','Spalle'],['Trapezio'],['Sdraiati a pancia in giù con il viso verso il basso.','Solleva appena le braccia e falle scorrere ad arco dai fianchi verso la testa.','Torna lentamente senza stringere il collo.'],['Iperestendere la schiena','Alzare le spalle verso le orecchie'],['Movimento più corto'],['Reverse snow angels con pausa']),
 entry('Side plank','Core','sideplank',['Obliqui'],['Spalle','Glutei'],['Appoggia avambraccio e fianco del piede al pavimento.','Solleva le anche formando una linea dritta.','Mantieni la posizione respirando e ripeti dall’altro lato.'],['Bacino che cade','Spalla che collassa'],['Side plank con ginocchia a terra'],['Side plank con sollevamento della gamba']),
 entry('Bird dog','Core','birddog',['Schiena','Glutei'],['Addome','Spalle'],['Mettiti in quadrupedia con mani sotto le spalle.','Allunga braccio e gamba opposti mantenendo il busto fermo.','Ritorna lentamente e cambia lato.'],['Ruotare il bacino','Inarcare la zona lombare'],['Bird dog solo braccia o gambe'],['Bird dog con pausa lunga'])
+
+entry('Bridge con elastico','Pilates · Glutei','pilatesBridgeBand',['Glutei','Gluteo medio'],['Femorali','Adduttori','Core'],[
+ "Sdraiati sulla schiena con ginocchia piegate, piedi paralleli alla larghezza del bacino e miniband appena sopra le ginocchia.",
+ "Espira, attiva delicatamente l'addome e spingi attraverso i talloni per sollevare il bacino fino ad allineare spalle, anche e ginocchia.",
+ "Mantieni le ginocchia in linea con i piedi, spingendo leggermente contro l'elastico; inspira e scendi lentamente senza inarcare la zona lombare."
+],[
+ "Spingere il bacino troppo in alto e compensare con la zona lombare",
+ "Lasciare collassare le ginocchia verso l'interno",
+ "Caricare il movimento sulle punte dei piedi invece che sui talloni"
+],['Glute bridge senza elastico','Bridge con escursione ridotta'],['Bridge con elastico e pausa di 3 secondi','Bridge march alternato']),
+entry('The Hundred','Pilates · Core','pilatesHundred',['Addome','Trasverso dell’addome'],['Flessori dell’anca','Spalle'],[
+ "Sdraiati supina, porta le ginocchia in posizione tabletop (circa 90 gradi) e distendi le braccia lungo i fianchi.",
+ "Espira e solleva testa e parte alta delle spalle quanto basta per guardare verso le ginocchia; se senti tensione al collo, tieni la testa appoggiata.",
+ "Esegui piccoli battiti delle braccia verso l'alto e il basso. Inspira per 5 battiti ed espira per 5, mantenendo stabile il tronco e la zona lombare."
+],[
+ "Tirare il collo o spingere il mento verso il petto",
+ "Inarcare la zona lombare mentre le gambe sono sollevate",
+ "Muovere le braccia con ampiezza eccessiva o trattenere il respiro"
+],['The Hundred con testa appoggiata e piedi a terra','The Hundred con una gamba in tabletop'],['The Hundred con gambe distese a 45 gradi, solo se la schiena resta stabile']),
+entry('Clamshell con elastico','Pilates · Anche','pilatesClamshellBand',['Gluteo medio','Glutei'],['Rotatori esterni dell’anca','Core'],[
+ "Sdraiati su un fianco con testa appoggiata, anche una sopra l'altra e ginocchia piegate. Posiziona un miniband appena sopra le ginocchia.",
+ "Tieni i talloni uniti e il bacino fermo; espirando, apri lentamente il ginocchio superiore senza ruotare il busto all'indietro.",
+ "Inspira e richiudi con controllo, mantenendo la tensione dell'elastico. Completa le ripetizioni e cambia fianco."
+],[
+ "Ruotare il bacino all'indietro per aumentare artificialmente l'ampiezza",
+ "Separare i piedi durante l'apertura",
+ "Usare un elastico troppo resistente e perdere il controllo"
+],['Clamshell senza elastico','Clamshell con apertura ridotta'],['Clamshell con pausa di 3 secondi in apertura','Clamshell con elastico più resistente'])
+
 ];
 const aliases={'pike pushup':'Pike push-up','pseudo planche push up':'Pseudo-planche push-up','hollow hold':'Hollow body hold','lunges':'Affondi indietro','push up':'Push-up classici','pike push ups':'Pike push-up'};
 export const findExercise=name=>{const normalized=String(name||'').trim().toLocaleLowerCase('it').replace(/[–—_]/g,'-').replace(/\s+/g,' ');return exercises.find(e=>e.name.toLocaleLowerCase('it')===normalized)||exercises.find(e=>e.name.toLocaleLowerCase('it')===String(aliases[normalized]||'').toLocaleLowerCase('it'))||null};
