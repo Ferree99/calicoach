@@ -137,3 +137,13 @@ Exact matches are used when possible. The Pike hold image depicts a related down
 - Le tre nuove guide hanno illustrazioni vettoriali specifiche a due fasi; il verde indica il miniband.
 - Le schede locali e i dati ripristinati dal cloud migrano automaticamente le vecchie proposte che erano state salvate per errore come testo nel target (Bridge con elastico, The Hundred, Clamshell con elastico), assegnando una prescrizione iniziale prudente. Sono schemi didattici, non riprese video né una validazione biomeccanica individuale.
 - Le proposte AI restano subordinate all'approvazione e non modificano lo storico degli allenamenti già registrati.
+
+
+## v1.0 — progressioni coordinate, schede esercizio e recuperi automatici
+- Le sostituzioni approvate dal Coach si propagano alle schede A/B/C dello stesso profilo: Andrea e Patti restano completamente separati. Le progressioni con lo stesso esercizio aggiornano anche le altre schede quando condividono la stessa prescrizione.
+- Anche una sostituzione manuale singola dal tasto Modifica della scheda aggiorna il nome dell'esercizio nelle altre schede dello stesso profilo, mantenendo i target già impostati.
+- Le guide degli esercizi ora concentrano illustrazione, muscoli coinvolti e istruzioni in un'unica sezione. Sotto appare l'andamento basato sullo storico reale: grafico, ultimo risultato, record e nota sulla tendenza. Rimossi errori comuni e varianti dalla vista principale.
+- Bridge con elastico e Clamshell con elastico usano le illustrazioni RepDB specifiche. Per The Hundred non è presente un'immagine esatta nel catalogo gratuito: viene mostrata una grafica di riferimento per la flessione del busto, chiaramente indicata come tale.
+- Il recupero parte automaticamente dopo ogni serie completata e usa una durata suggerita per tipologia di esercizio. I controlli manuali 60/90/120 secondi restano disponibili; «Azzera» ripristina il calcolo automatico. Il pannello flottante non è stato modificato.
+- Aggiunto spazio inferiore alla sessione per rendere sempre raggiungibile «Termina e analizza» sopra il timer flottante.
+- Il Coach ritenta automaticamente gli errori temporanei Gemini 5xx e conserva il messaggio fallito, con pulsante «Riprova». Un 503 del provider esterno può comunque persistere finché Google non ripristina il servizio.
