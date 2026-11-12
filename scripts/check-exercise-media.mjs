@@ -1,30 +1,25 @@
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
-import {build} from 'esbuild';
-import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
-process.chdir(fileURLToPath(new URL('..',import.meta.url)));
-const require=createRequire(import.meta.url);
-const React=require('react');
-const {renderToStaticMarkup}=require('react-dom/server');
-const {getExerciseMedia,exerciseMedia}=await import('../src/exerciseMedia.js');
-const source=await build({entryPoints:['src/ExerciseMedia.jsx'],bundle:true,platform:'node',format:'cjs',external:['react','react-dom','lucide-react'],write:false});
-const Module=require('node:module');
-const mod=new Module('media-test');
-mod.paths=[fileURLToPath(new URL('../node_modules',import.meta.url))];
-mod._compile(source.outputFiles[0].text,'media-test.cjs');
-const ExerciseMedia=mod.exports.default;
-const exercise={name:'Handstand al muro',motion:'handstand'};
-let reduced=false;
-global.window={matchMedia:()=>({matches:reduced})};
-const render=(ex=exercise,profile='Andrea')=>renderToStaticMarkup(React.createElement(ExerciseMedia,{exercise:ex,profile}));
-const male=render();assert.match(male,/<video/);assert.match(male,/autoPlay=""/);assert.match(male,/muted=""/);assert.match(male,/loop=""/);assert.match(male,/playsInline=""/);assert.match(male,/Tenuta statica/);
-const female=render(exercise,'Patti');assert.doesNotMatch(female,/<video/);assert.match(female,/modello donna non è ancora disponibile/);assert.match(female,/<svg/);
-const other=render({name:'Pike push-up',motion:'pikepush'});assert.doesNotMatch(other,/<video/);assert.match(other,/Animazione schematica/);
-reduced=true;assert.doesNotMatch(render(),/autoPlay=""/);
-assert.equal(getExerciseMedia('Handstand al muro','female'),null);
-assert.equal(getExerciseMedia('Pike push-up'),null);
-for(const media of Object.values(exerciseMedia).flatMap(Object.values))for(const field of ['src','poster','credits'])assert(existsSync('public'+media[field]),field);
-const palette=JSON.parse(readFileSync('public/exercises/palette.json'));
-const oldMap=readFileSync('src/ExerciseVisual.jsx','utf8');assert(oldMap.includes(palette.primary)&&oldMap.includes(palette.secondary));
-console.log('PASS: real media paths, male player, female/other fallbacks, reduced motion and palette parity');
+import {existsSync,readFileSync} from 'node:fs';
+import {exercises} from '../src/exerciseLibrary.js';
+import {repdbExercise} from '../src/repdbExercises.js';
+import {illustrationFor} from '../src/approvedIllustrations.js';
+
+let checked=0;
+for(const exercise of exercises){
+ const repdb=repdbExercise(exercise.name);
+ const approved=illustrationFor(exercise.name);
+ if(exercise.name==='Handstand al muro'){
+  for(const file of ['/exercises/handstand-wall/approved-phase-1.webp','/exercises/handstand-wall/approved-phase-2.webp','/exercises/handstand-wall/approved-muscles.webp'])assert(existsSync('public'+file),file);
+  checked++;continue;
+ }
+ assert(repdb||approved,'No exercise illustration mapped for '+exercise.name);
+ if(repdb)for(const src of repdb.images)assert(existsSync('public'+src),src);
+ if(approved){
+  assert(existsSync('public'+approved.motion),approved.motion);
+  if(approved.muscles)assert(existsSync('public'+approved.muscles),approved.muscles);
+ }
+ checked++;
+}
+const readme=readFileSync('README.md','utf8');
+assert.match(readme,/RepDB/,'RepDB attribution must remain in README');
+console.log('PASS: '+checked+' catalog exercises have valid local illustrations and required credits.');
