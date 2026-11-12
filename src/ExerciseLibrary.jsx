@@ -14,7 +14,7 @@ function ExerciseProgress({exercise,history=[]}){
   const values=(Array.isArray(result.sets)?result.sets:[]).map(Number).filter(value=>Number.isFinite(value)&&value>0);
   return values.length?{date:session.date,peak:Math.max(...values),total:values.reduce((sum,value)=>sum+value,0),difficulty:Number(result.difficulty)>=1&&Number(result.difficulty)<=10?Number(result.difficulty):null}:null;
  })).filter(Boolean).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
- const unit=/second|\bsec\b|\bhold\b|plank|handstand|pike hold/i.test(exercise.name+' '+exercise.category)?'s':'rip.';
+ const unit=/hundred/i.test(exercise.name)?'puls.':/second|\bsec\b|\bhold\b|plank|handstand|pike hold/i.test(exercise.name+' '+exercise.category)?'s':'rip.';
  const recent=rows.slice(-8),best=rows.length?Math.max(...rows.map(row=>row.peak)):null,last=rows.at(-1);
  const assessed=rows.filter(row=>row.difficulty!==null);
  const mean=assessed.length?assessed.reduce((sum,row)=>sum+row.difficulty,0)/assessed.length:null;
