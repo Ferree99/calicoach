@@ -9,7 +9,7 @@ const legacyCoachTargets={
  'The Hundred':'1 × 50 pulsazioni',
  'Clamshell con elastico':'3 × 12–15/lato'
 };
-const normalizePlan=rows=>(Array.isArray(rows)?rows:[]).map(row=>{
+export const normalizeLegacyPlan=rows=>(Array.isArray(rows)?rows:[]).map(row=>{
  if(!Array.isArray(row)||row.length<2)return row;
  const replacement=legacyCoachTargets[String(row[1]||'').trim()];
  return replacement?[String(row[1]).trim(),replacement]:row;
@@ -18,7 +18,7 @@ export function upgrade(old,base){
  const d={...old,plans:{},activePlans:{Andrea:'A',Patti:'A'}};
  for(const person of ['Andrea','Patti']){
  const previous=old.plans?.[person]; const a=Array.isArray(previous)?previous:Array.isArray(previous?.A)?previous.A:base[person];
- d.plans[person]={A:normalizePlan(a),B:normalizePlan(Array.isArray(previous?.B)?previous.B:secondary[person].B),C:normalizePlan(Array.isArray(previous?.C)?previous.C:secondary[person].C)};
+ d.plans[person]={A:normalizeLegacyPlan(a),B:normalizeLegacyPlan(Array.isArray(previous?.B)?previous.B:secondary[person].B),C:normalizeLegacyPlan(Array.isArray(previous?.C)?previous.C:secondary[person].C)};
  if(PLAN_IDS.includes(old.activePlans?.[person]))d.activePlans[person]=old.activePlans[person];
  d.history={...d.history,[person]:Array.isArray(old.history?.[person])?old.history[person]:[]};
  d.proposals={...d.proposals,[person]:(old.proposals?.[person]||[]).map(p=>({...p,planId:p.planId||'A'}))};
