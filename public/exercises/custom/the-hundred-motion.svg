@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 412.5" role="img" aria-label="The Hundred: posizione supina con gambe in tabletop e braccia che pulsano">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#f2c6a5"/><stop offset=".55" stop-color="#d99d78"/><stop offset="1" stop-color="#b8795d"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31a7ad"/><stop offset="1" stop-color="#176b7a"/></linearGradient>
+ <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#273c5d"/><stop offset="1" stop-color="#101e36"/></linearGradient>
+ <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9edf0"/><stop offset="1" stop-color="#bdcbd3"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g transform="translate(0 0)">
+ <rect width="660" height="206.25" fill="#dff2fb"/>
+ <rect x="24" y="168" width="612" height="17" rx="8.5" fill="url(#mat)"/>
+ <ellipse cx="316" cy="166" rx="220" ry="8" fill="#6c899b" opacity=".2" filter="url(#shadow)"/>
+ <!-- legs in tabletop -->
+ <path d="M337 123 C365 108 392 87 417 79 C430 75 442 82 441 94 C438 108 421 124 407 138 L378 151 L344 144Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M405 132 C412 113 420 95 423 79 C426 66 439 63 447 72 C455 82 450 107 444 126 L433 151 L405 151Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M425 69 C435 65 447 69 452 78 L453 84 L434 86Z" fill="#f5f2ed" stroke="#a8b3bd" stroke-width="2"/>
+ <path d="M373 141 C392 128 409 107 418 93 C426 81 438 82 443 92 C449 103 437 123 425 137 L400 157 L371 157Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".94"/>
+ <path d="M416 143 C426 127 436 105 438 90 C441 77 453 75 460 84 C468 96 459 123 450 142 L435 157 L414 157Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".94"/>
+ <!-- torso and shorts -->
+ <path d="M131 117 C159 98 207 96 252 105 C287 112 317 120 351 123 L366 143 C327 150 277 149 230 143 C186 139 151 132 131 117Z" fill="url(#top)" stroke="#155766" stroke-width="2"/>
+ <path d="M322 122 C342 120 359 124 377 136 L369 157 C349 160 330 154 313 145Z" fill="url(#shorts)" stroke="#101e36" stroke-width="2"/>
+ <!-- raised neck and head -->
+ <path d="M125 119 C119 111 115 104 111 96 L133 91 L150 111 L144 128Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <ellipse cx="104" cy="91" rx="29" ry="22" transform="rotate(-12 104 91)" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M78 88 C77 69 92 59 112 62 C130 64 139 78 132 92 C122 82 110 82 99 88 C91 92 84 95 78 88Z" fill="#4a332d"/>
+ <path d="M79 94 C83 107 96 111 108 108" fill="none" stroke="#9b654f" stroke-width="2" stroke-linecap="round"/>
+ <!-- arms pumping low beside the trunk -->
+ <path d="M167 116 C195 125 225 138 251 145 C272 150 292 150 317 150 L321 159 C290 165 261 160 235 154 C207 147 181 138 157 129Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M168 121 C194 131 220 142 247 150 C273 157 299 157 324 155 L327 163 C298 171 269 167 241 159 C213 151 185 142 161 132Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".92"/>
+ <path d="M314 150 Q326 147 336 152 L337 159 Q326 163 316 160Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+ <path d="M321 158 Q333 154 343 159 L343 165 Q332 168 322 165Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+ <path d="M164 128 C194 136 217 145 244 151" fill="none" stroke="#f5d5bd" stroke-width="2" opacity=".55"/>
+</g>
+<g transform="translate(0 206.25)">
+ <rect width="660" height="206.25" fill="#dff2fb"/>
+ <rect x="24" y="168" width="612" height="17" rx="8.5" fill="url(#mat)"/>
+ <ellipse cx="316" cy="166" rx="220" ry="8" fill="#6c899b" opacity=".2" filter="url(#shadow)"/>
+ <path d="M337 123 C365 108 392 87 417 79 C430 75 442 82 441 94 C438 108 421 124 407 138 L378 151 L344 144Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M405 132 C412 113 420 95 423 79 C426 66 439 63 447 72 C455 82 450 107 444 126 L433 151 L405 151Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M425 69 C435 65 447 69 452 78 L453 84 L434 86Z" fill="#f5f2ed" stroke="#a8b3bd" stroke-width="2"/>
+ <path d="M373 141 C392 128 409 107 418 93 C426 81 438 82 443 92 C449 103 437 123 425 137 L400 157 L371 157Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".94"/>
+ <path d="M416 143 C426 127 436 105 438 90 C441 77 453 75 460 84 C468 96 459 123 450 142 L435 157 L414 157Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".94"/>
+ <path d="M131 117 C159 98 207 96 252 105 C287 112 317 120 351 123 L366 143 C327 150 277 149 230 143 C186 139 151 132 131 117Z" fill="url(#top)" stroke="#155766" stroke-width="2"/>
+ <path d="M322 122 C342 120 359 124 377 136 L369 157 C349 160 330 154 313 145Z" fill="url(#shorts)" stroke="#101e36" stroke-width="2"/>
+ <path d="M125 119 C119 111 115 104 111 96 L133 91 L150 111 L144 128Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <ellipse cx="104" cy="91" rx="29" ry="22" transform="rotate(-12 104 91)" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M78 88 C77 69 92 59 112 62 C130 64 139 78 132 92 C122 82 110 82 99 88 C91 92 84 95 78 88Z" fill="#4a332d"/>
+ <path d="M79 94 C83 107 96 111 108 108" fill="none" stroke="#9b654f" stroke-width="2" stroke-linecap="round"/>
+ <!-- arms lifted slightly for the next pulse -->
+ <path d="M167 116 C196 120 224 129 252 135 C279 141 302 139 326 136 L331 144 C305 153 276 151 248 145 C217 138 188 132 160 128Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M168 121 C197 125 226 135 254 141 C280 147 304 145 329 142 L334 150 C307 158 278 157 250 151 C218 145 188 138 161 133Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".92"/>
+ <path d="M324 136 Q336 133 346 139 L347 146 Q335 150 325 146Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+ <path d="M327 144 Q339 141 349 147 L350 153 Q338 157 328 153Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+</g>
+</svg>
