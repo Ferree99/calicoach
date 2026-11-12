@@ -1,4 +1,4 @@
-# CaliCoach — PWA privata per Andrea e Patti · v0.2
+# CaliCoach — PWA privata per Andrea e Patti · v0.9
 
 Web app per allenamenti di calisthenics: due profili, compilazione delle serie, storico, proposte da approvare e chat AI opzionale con Gemini.
 
@@ -127,3 +127,12 @@ These images are included for **in-app use only**, with required attribution. Th
 The free dataset currently provides static WebP frames, not a 3D animation nor an anatomical 3D muscle map; for holds it offers a single frame. CaliCoach shows its existing explanatory muscle-group names instead.
 
 Exact matches are used when possible. The Pike hold image depicts a related downward-dog hold; Affondi statici uses the isometric split-squat hold as a positioning reference; Squat a tempo uses pause squat to illustrate positions. Handstand al muro and Reverse snow angels retain original CaliCoach representations because no exact RepDB free image was found.
+
+
+## v0.9 — sostituzioni reali del Coach e libreria Pilates
+- Il Coach riceve il catalogo effettivo della libreria e può proporre sostituzioni soltanto con nomi di esercizi già disponibili e spiegabili nell'app.
+- Ogni modifica distingue esercizio precedente, nuovo esercizio e prescrizione. Il nome non viene più scritto nel campo serie/target.
+- **Approva proposte** sostituisce davvero la riga della scheda (nome + target); rifiutare lascia il programma invariato. Le proposte mostrano un collegamento per aprire prima la guida del nuovo esercizio.
+- Aggiunti **Bridge con elastico**, **The Hundred** e **Clamshell con elastico** con istruzioni, muscoli, errori comuni, regressioni e progressioni.
+- Le tre nuove guide hanno illustrazioni vettoriali specifiche a due fasi; il verde indica il miniband. Sono schemi didattici, non riprese video né una validazione biomeccanica individuale.
+- Le proposte AI restano subordinate all'approvazione e non modificano lo storico degli allenamenti già registrati.
