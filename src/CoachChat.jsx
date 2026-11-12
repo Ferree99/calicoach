@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {buildCoachContext} from './coachContext.js';
+import {exercises} from './exerciseLibrary.js';
 export default function CoachChat({profile,plan,planId,history,onSuggestion,trigger}){
  const key='calicoach-chat-'+profile;
  const [messages,setMessages]=useState(()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch{return []}});
@@ -14,7 +15,7 @@ export default function CoachChat({profile,plan,planId,history,onSuggestion,trig
   setBusy(true);setError('');setInput('');
   if(mode==='chat')setMessages(m=>[...m,{role:'user',content:message}].slice(-30));
   try{
-   const response=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json','x-coach-access':code},body:JSON.stringify({profile,mode,message,plan,planId,context:buildCoachContext(history,planId),messages:messages.slice(-6)})});
+   const response=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json','x-coach-access':code},body:JSON.stringify({profile,mode,message,plan,planId,context:buildCoachContext(history,planId),exerciseCatalog:exercises.map(e=>({name:e.name,category:e.category,primary:e.primary,secondary:e.secondary,steps:e.steps})),messages:messages.slice(-6)})});
    const raw=await response.text();let body;try{body=JSON.parse(raw)}catch{throw new Error(response.ok?'Risposta inattesa dal server AI.':'Server AI momentaneamente non disponibile (HTTP '+response.status+'). Riprova dopo il nuovo deployment.')}if(!response.ok)throw new Error(body.error||'Errore AI (HTTP '+response.status+').');
    setMessages(m=>[...m,{role:'assistant',content:body.reply}].slice(-30));
    if(body.changes?.length)onSuggestion({id:'ai-'+Date.now(),status:'pending',source:'ai',session:history.find(h=>(h.planId||'A')===planId)||null,changes:body.changes,summary:body.reply});
