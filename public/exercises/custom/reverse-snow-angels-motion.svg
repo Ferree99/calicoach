@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 412.5" role="img" aria-label="Reverse snow angels: da braccia distese sopra la testa a braccia lungo i fianchi">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#f2c6a5"/><stop offset=".55" stop-color="#d99d78"/><stop offset="1" stop-color="#b8795d"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31a7ad"/><stop offset="1" stop-color="#176b7a"/></linearGradient>
+ <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#273c5d"/><stop offset="1" stop-color="#101e36"/></linearGradient>
+ <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9edf0"/><stop offset="1" stop-color="#bdcbd3"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g>
+ <rect width="660" height="206.25" fill="#dff2fb"/>
+ <rect x="24" y="166" width="612" height="18" rx="9" fill="url(#mat)"/>
+ <ellipse cx="335" cy="164" rx="245" ry="8" fill="#6c899b" opacity=".2" filter="url(#shadow)"/>
+ <!-- legs and shorts -->
+ <path d="M355 124 C405 122 455 127 505 137 L580 145 C592 147 599 154 593 160 C584 166 559 164 536 161 L456 153 L365 148Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M354 132 C407 131 461 137 510 146 L579 153 C590 155 597 161 590 166 C580 171 557 167 535 165 L455 159 L360 154Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".92"/>
+ <path d="M320 119 C349 117 377 123 401 132 L397 151 C374 157 346 151 320 143Z" fill="url(#shorts)" stroke="#101e36" stroke-width="2"/>
+ <!-- torso prone -->
+ <path d="M143 112 C182 99 240 103 292 112 C322 118 348 123 370 130 L361 150 C309 153 253 149 204 143 C176 139 151 130 143 112Z" fill="url(#top)" stroke="#155766" stroke-width="2"/>
+ <!-- head -->
+ <path d="M146 115 C136 107 128 102 117 101 L112 117 L137 131Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <ellipse cx="106" cy="102" rx="27" ry="21" transform="rotate(-7 106 102)" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M82 99 C82 82 94 71 111 73 C129 75 139 86 132 101 C120 92 105 92 94 101 C89 105 85 105 82 99Z" fill="#4a332d"/>
+ <path d="M87 110 Q99 116 113 111" fill="none" stroke="#9b654f" stroke-width="2" stroke-linecap="round"/>
+ <!-- arms extended overhead, seen as two overlapping arcs -->
+ <path d="M174 119 C151 104 129 88 106 73 C85 60 62 57 42 65 L34 57 C57 42 88 45 115 61 C143 77 167 96 190 111 L185 126Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M178 123 C155 108 133 92 110 77 C89 64 66 61 46 69 L39 61 C61 47 91 49 119 65 C147 81 170 100 194 115 L188 130Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".9"/>
+ <path d="M35 57 Q24 55 19 63 L28 72 Q40 72 48 66Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+ <!-- second arm slightly offset -->
+ <path d="M181 122 C155 105 133 88 111 72 C92 58 69 53 49 60 L42 53 C64 39 95 44 122 60 C150 77 174 98 198 115 L193 129Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.7" opacity=".7"/>
+</g>
+<g transform="translate(0 206.25)">
+ <rect width="660" height="206.25" fill="#dff2fb"/>
+ <rect x="24" y="166" width="612" height="18" rx="9" fill="url(#mat)"/>
+ <ellipse cx="335" cy="164" rx="245" ry="8" fill="#6c899b" opacity=".2" filter="url(#shadow)"/>
+ <path d="M355 124 C405 122 455 127 505 137 L580 145 C592 147 599 154 593 160 C584 166 559 164 536 161 L456 153 L365 148Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M354 132 C407 131 461 137 510 146 L579 153 C590 155 597 161 590 166 C580 171 557 167 535 165 L455 159 L360 154Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".92"/>
+ <path d="M320 119 C349 117 377 123 401 132 L397 151 C374 157 346 151 320 143Z" fill="url(#shorts)" stroke="#101e36" stroke-width="2"/>
+ <path d="M143 112 C182 99 240 103 292 112 C322 118 348 123 370 130 L361 150 C309 153 253 149 204 143 C176 139 151 130 143 112Z" fill="url(#top)" stroke="#155766" stroke-width="2"/>
+ <path d="M146 115 C136 107 128 102 117 101 L112 117 L137 131Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <ellipse cx="106" cy="102" rx="27" ry="21" transform="rotate(-7 106 102)" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M82 99 C82 82 94 71 111 73 C129 75 139 86 132 101 C120 92 105 92 94 101 C89 105 85 105 82 99Z" fill="#4a332d"/>
+ <path d="M87 110 Q99 116 113 111" fill="none" stroke="#9b654f" stroke-width="2" stroke-linecap="round"/>
+ <!-- arms swept down to the hips -->
+ <path d="M174 119 C194 128 211 139 229 148 C253 158 285 160 319 157 L324 166 C285 174 249 170 222 160 C200 151 179 139 163 129Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2"/>
+ <path d="M180 122 C202 132 220 144 240 152 C266 162 295 164 329 161 L333 169 C296 178 259 173 232 164 C207 155 185 143 168 132Z" fill="url(#skin)" stroke="#8b614e" stroke-width="2" opacity=".9"/>
+ <path d="M316 157 Q329 154 339 160 L340 167 Q328 171 317 167Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+ <path d="M325 161 Q338 158 347 164 L347 171 Q335 175 325 171Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.5"/>
+ <!-- far arm -->
+ <path d="M176 124 C198 135 215 145 234 153 C259 163 290 166 321 163 L326 171 C291 179 256 175 229 166 C205 157 184 145 168 134Z" fill="url(#skin)" stroke="#8b614e" stroke-width="1.7" opacity=".65"/>
+</g>
+</svg>
