@@ -10,16 +10,26 @@ Web app per allenamenti di calisthenics: due profili, compilazione delle serie, 
 - Suggerimenti automatici di base a regole e flusso **Approva / Rifiuta**.
 - Interfaccia **Coach AI** con chat e analisi post-allenamento; funziona quando si configurano su Vercel le variabili qui sotto. Ogni proposta resta in sospeso fino all'approvazione.
 
-## Configurazione AI gratuita
-1. Crea una chiave API nel tuo Google AI Studio, scegliendo un progetto/modello **con piano gratuito**. Non attivare fatturazione né un piano pay-as-you-go se vuoi evitare ogni addebito.
-2. In **Vercel → calicoach → Settings → Environment Variables**, inserisci:
-   - `GEMINI_API_KEY`: chiave Gemini **segreta**, solo server.
-   - `COACH_ACCESS_CODE`: passphrase privata lunga **almeno 16 caratteri** e difficile da indovinare, conosciuta solo da Andrea e Patti.
-   - `GEMINI_MODEL` (opzionale): un modello effettivamente disponibile nel piano gratuito del tuo account, ad esempio `gemini-3.5-flash-lite` se ancora supportato.
-3. Abilita le variabili sull'ambiente Production ed esegui un nuovo deployment. Non aggiungere mai questi valori al repository e non usare il prefisso `VITE_`.
-4. Apri la scheda **Coach** e inserisci la passphrase nel campo previsto. È conservata solo nel browser del dispositivo e inviata all'endpoint `/api/coach` per ogni richiesta. Non è un account né una password di accesso all'app.
+## Configurazione AI multi-provider (gratuita, con quote)
 
-L'endpoint di Vercel controlla origine e passphrase, limita dimensione delle richieste, mantiene la chiave API server-side e gestisce esaurimento della quota AI. Questo **non sostituisce** autenticazione e rate limiting distribuito per un prodotto pubblico: usalo solo privatamente. Il provider può comunque cambiare quote o disponibilità; zero costi non implica API illimitata.
+Il Coach usa un routing automatico. Ordine di tentativo:
+1. Groq `openai/gpt-oss-120b` (modello principale, reasoning)
+2. Groq `openai/gpt-oss-20b` (fallback sullo stesso account)
+3. Gemini Flash-Lite configurato (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`)
+4. Gemini Flash-Lite di riserva (`gemini-3.1-flash-lite`)
+5. OpenRouter Free Router (`openrouter/free`, opzionale)
+
+Ogni provider viene saltato se la chiave manca, se quota esaurita o se restituisce un errore. Le risposte sono validate e le sostituzioni devono usare nomi esatti del catalogo. Groq GPT-OSS supporta output JSON strutturato; il Coach usa reasoning medio in chat e alto nell'analisi. Le richieste AI non sono illimitate: i provider gratuiti applicano quote e rate limit variabili.
+
+### Chiavi server-side su Vercel
+- `GROQ_API_KEY`: crea una chiave gratuita su https://console.groq.com/keys (necessaria per attivare GPT-OSS come principale).
+- `GEMINI_API_KEY`: chiave Gemini esistente, mantenuta come backup.
+- `GEMINI_MODEL` (opzionale): modello Gemini principale, default `gemini-3.5-flash-lite`.
+- `GEMINI_FALLBACK_MODEL` (opzionale): modello Gemini di riserva, default `gemini-3.1-flash-lite`.
+- `OPENROUTER_API_KEY` (opzionale): chiave su https://openrouter.ai/settings/keys per il fallback dinamico gratuito.
+- `OPENROUTER_MODEL` (opzionale): default `openrouter/free`.
+
+Inserisci le chiavi in Vercel → CaliCoach → Settings → Environment Variables, in Production, poi esegui un nuovo deployment. Non inserirle nel repository, in chat o in variabili `VITE_*`. Mantieni `SYNC_CODE_Andrea` e `SYNC_CODE_Patti` come passphrase separate per i due profili.
 
 ## Dati e limiti attuali
 - Tutto lo storico è in `localStorage` **per browser**, non sincronizzato tra due iPhone. Utilizzare il bottone **Esporta backup JSON**. La reinstallazione o cancellazione dei dati del browser può cancellare il diario.
@@ -147,3 +157,8 @@ Exact matches are used when possible. The Pike hold image depicts a related down
 - Il recupero parte automaticamente dopo ogni serie completata e usa una durata suggerita per tipologia di esercizio. I controlli manuali 60/90/120 secondi restano disponibili; «Azzera» ripristina il calcolo automatico. Il pannello flottante non è stato modificato.
 - Aggiunto spazio inferiore alla sessione per rendere sempre raggiungibile «Termina e analizza» sopra il timer flottante.
 - Il Coach ritenta automaticamente gli errori temporanei Gemini 5xx e conserva il messaggio fallito, con pulsante «Riprova». Un 503 del provider esterno può comunque persistere finché Google non ripristina il servizio.
+
+## Test del Coach
+
+- `npm run test:coach`: test offline con provider mockati, inclusi fallback, JSON, autorizzazione e filtro modifiche. Eseguito automaticamente prima del build.
+- `npm run eval:coach`: 12 scenari live su Andrea/Patti. Richiede `COACH_EVAL_ANDREA_CODE` e/o `COACH_EVAL_PATTI_CODE` (codici di sincronizzazione già esistenti) e usa l'endpoint production. I test non applicano modifiche alle schede; consumano quota AI. Il risultato è un test comportamentale, non una validazione medica.
