@@ -49,19 +49,20 @@ export default async function handler(req,res){
   };
   let result=await requestModel(model);
   let usedModel=model;
-  if(result.status===404&&model!=='gemini-3.5-flash-lite'){
-    usedModel='gemini-3.5-flash-lite';
-    result=await requestModel(usedModel);
-  }else if([500,502,503,504].includes(result.status)&&model!=='gemini-3.5-flash-lite'){
-    usedModel='gemini-3.5-flash-lite';
+  const fallbackModel='gemini-3.1-flash-lite';
+  if([404,429,500,502,503,504].includes(result.status)&&model!==fallbackModel){
+    usedModel=fallbackModel;
     result=await requestModel(usedModel);
   }
   if(!result.ok){
-    if(result.status===429)return res.status(429).json({error:'Limite Gemini raggiunto. Attendi il rinnovo della quota o riprova più tardi.'});
-    if(result.status===404)return res.status(502).json({error:'Modello Gemini non disponibile per questa chiave ('+usedModel+'). Controlla i modelli disponibili in AI Studio.'});
-    if(result.status===400)return res.status(502).json({error:'Richiesta non supportata dal modello Gemini ('+usedModel+').'});
+    let providerCode='',providerMessage='';
+    try{const providerBody=await result.json();providerCode=String(providerBody?.error?.status||providerBody?.error?.code||'');providerMessage=String(providerBody?.error?.message||'').slice(0,300)}catch{}
+    console.error('Gemini provider error',{status:result.status,model:usedModel,code:providerCode,message:providerMessage});
+    if(result.status===429)return res.status(429).json({error:'Limite Gemini raggiunto. Anche il modello alternativo non è disponibile: attendi il rinnovo della quota o riprova più tardi.'});
+    if(result.status===404)return res.status(502).json({error:'Modello Gemini non disponibile ('+usedModel+'). Controlla i modelli abilitati per la chiave.'});
+    if(result.status===400)return res.status(502).json({error:'Richiesta non supportata da Gemini ('+usedModel+').'});
     if(result.status===401||result.status===403)return res.status(502).json({error:'Chiave Gemini non autorizzata o API non abilitata sul progetto Google.'});
-    if([500,502,503,504].includes(result.status))return res.status(503).json({error:'Gemini è temporaneamente non disponibile ('+result.status+'). Ho già riprovato automaticamente: attendi un minuto e premi «Riprova».'});
+    if([500,502,503,504].includes(result.status))return res.status(503).json({error:'Gemini è temporaneamente non disponibile ('+result.status+'). Ho già riprovato e utilizzato un secondo modello: attendi un minuto e premi «Riprova».'});
     return res.status(502).json({error:'Errore del provider Gemini ('+result.status+').'});
   }
   const j=await result.json();const raw=j?.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
