@@ -167,3 +167,5 @@ nav button{max-width:145px;font-size:10px;gap:3px;padding:4px 1px}
 
 .exercise-info .exercise-guide{padding:14px;border:1px solid #3d4d63}
 .exercise-info .exercise-progress{padding:15px;border:1px solid #3d4d63}
+
+.bubble-provider{display:block;margin-top:8px;font-size:10px;opacity:.62;font-weight:600;letter-spacing:.02em}
