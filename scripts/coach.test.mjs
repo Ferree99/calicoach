@@ -31,6 +31,12 @@ test('Groq rate limit switches to its 20B fallback model',async()=>{
  assert.equal(result.ok,true);assert.equal(result.model,'openai/gpt-oss-20b');assert.deepEqual(called,['openai/gpt-oss-120b','openai/gpt-oss-20b']);
 });
 
+test('retries a temporary Groq 503 once on the same model',async()=>{
+ let calls=0;
+ const result=await callCoachProviders(payload,{env:env({GROQ_API_KEY:'groq-test'}),fetchImpl:async()=>{calls++;return calls===1?jsonResponse({error:{code:'temporary'}},503):jsonResponse(groqBody(valid))}});
+ assert.equal(result.ok,true);assert.equal(result.model,'openai/gpt-oss-120b');assert.equal(calls,2);
+});
+
 test('invalid Groq JSON falls through to Gemini',async()=>{
  const called=[];
  const result=await callCoachProviders(payload,{env:env({GROQ_API_KEY:'g',GEMINI_API_KEY:'m'}),fetchImpl:async(url,options)=>{called.push(url);if(url.includes('groq'))return jsonResponse({choices:[{message:{content:'not JSON'}}]});return jsonResponse(geminiBody(valid))}});
