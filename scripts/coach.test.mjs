@@ -33,7 +33,7 @@ test('Groq rate limit switches to its 20B fallback model',async()=>{
 
 test('invalid Groq JSON falls through to Gemini',async()=>{
  const called=[];
- const result=await callCoachProviders(payload,{env:env({GROQ_API_KEY:'g',GEMINI_API_KEY:'m'}),fetchImpl:async(url,options)=>{called.push(url);if(url.includes('groq'))return jsonResponse(groqBody({reply:'not-json',changes:[]}));return jsonResponse(geminiBody(valid))}});
+ const result=await callCoachProviders(payload,{env:env({GROQ_API_KEY:'g',GEMINI_API_KEY:'m'}),fetchImpl:async(url,options)=>{called.push(url);if(url.includes('groq'))return jsonResponse({choices:[{message:{content:'not JSON'}}]});return jsonResponse(geminiBody(valid))}});
  assert.equal(result.ok,true);assert.equal(result.provider,'Gemini');assert.equal(called.length,3);
 });
 
@@ -60,7 +60,7 @@ test('handler rejects a missing profile access code',async()=>{
 
 test('handler falls back to Gemini and passes the full three-plan context',async()=>{
  let body;
- const r=await invoke(payload,env({GEMINI_API_KEY:'test-key'}),async(url,options)=>{body=JSON.parse(options.body);return jsonResponse(geminiBody(valid))});
+ const r=await invoke(payload,env({GEMINI_API_KEY:'test-key'}),async(url,options)=>{const request=JSON.parse(options.body);body=JSON.parse(request.contents[0].parts[0].text);return jsonResponse(geminiBody(valid))});
  assert.equal(r.statusCode,200);assert.equal(r.body.provider,'Gemini');assert.deepEqual(body.allPlans,{A:plan,B:[],C:[]});
 });
 
