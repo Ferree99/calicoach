@@ -149,10 +149,10 @@ export default async function handler(req,res){
  const result=await callCoachProviders(payload);
  if(!result.ok){
   if(result.providersConfigured===0)return res.status(503).json({error:'Coach AI non configurato: aggiungi almeno una chiave Groq, Gemini o OpenRouter nelle variabili Vercel.'});
-  const statuses=result.attempted.map(x=>x.status);
-  if(statuses.includes(429))return res.status(429).json({error:'Quota gratuita AI temporaneamente esaurita. Ho provato i modelli disponibili: riprova più tardi.'});
-  if(statuses.includes(401)||statuses.includes(403))return res.status(502).json({error:'Una o più chiavi AI non sono valide o non autorizzate. Gli altri provider sono stati provati.'});
-  if(statuses.includes(404))return res.status(502).json({error:'Un modello AI configurato non è disponibile. Gli altri provider sono stati provati.'});
+  const last=result.last;
+  if(last?.status===429)return res.status(429).json({error:'Quota gratuita AI temporaneamente esaurita. Ho provato i modelli disponibili: riprova più tardi.'});
+  if(last?.status===401||last?.status===403)return res.status(502).json({error:'Una o più chiavi AI non sono valide o non autorizzate. Gli altri provider sono stati provati.'});
+  if(last?.status===404)return res.status(502).json({error:'Un modello AI configurato non è disponibile. Gli altri provider sono stati provati.'});
   return res.status(503).json({error:'Nessun provider AI ha risposto in tempo. I tentativi automatici sono terminati; riprova tra poco.'});
  }
  const changes=validateCoachChanges(result.parsed,safePlan,safeCatalog);
