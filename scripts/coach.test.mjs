@@ -82,6 +82,11 @@ test('handler returns actionable error when no provider key is configured',async
  assert.equal(r.statusCode,503);assert.match(r.body.error,/AI non configurato/);
 });
 
+test('mixed quota and provider outage is reported as outage, not quota',async()=>{
+ const r=await invoke(payload,env({GROQ_API_KEY:'g',GEMINI_API_KEY:'m'}),async(url,options)=>url.includes('groq')?jsonResponse({error:{code:'rate_limit'}},429):jsonResponse({error:{code:'unavailable'}},503));
+ assert.equal(r.statusCode,503);assert.doesNotMatch(r.body.error,/Quota gratuita/);
+});
+
 test('rejects cross-origin requests',async()=>{
  const r=await invoke(payload,env({GEMINI_API_KEY:'test-key'}),async()=>jsonResponse(geminiBody(valid)),{origin:'https://evil.example'});
  assert.equal(r.statusCode,403);
