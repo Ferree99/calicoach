@@ -8,7 +8,7 @@
     "build": "npm run test:media && npm run test:coach && vite build",
     "preview": "vite preview",
     "test:media": "node scripts/check-exercise-media.mjs",
-    "test:coach": "node --test scripts/coach.test.mjs",
+    "test:coach": "node --check scripts/coach-eval.mjs && node --test scripts/coach.test.mjs",
     "eval:coach": "node scripts/coach-eval.mjs"
   },
   "dependencies": {
