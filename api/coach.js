@@ -39,7 +39,7 @@ function parseJson(text){
  const clean=String(text||'').trim().replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'');
  const first=clean.indexOf('{'),last=clean.lastIndexOf('}');
  if(first<0||last<=first)return null;
- try{return JSON.parse(clean.slice(first,last+1)}catch{return null}
+ try{return JSON.parse(clean.slice(first,last+1))}catch{return null}
 }
 function labelModel(model){
  if(model==='openai/gpt-oss-120b')return 'GPT-OSS 120B';
@@ -66,7 +66,12 @@ async function requestCandidate(candidate,payload,env,fetchImpl,deadline){
    }else{
     headers.Authorization='Bearer '+candidate.key;
     if(candidate.provider==='OpenRouter'){headers['HTTP-Referer']='https://calicoach-lake.vercel.app';headers['X-Title']='CaliCoach';}
-    body=JSON.stringify({model:candidate.model,messages:[{role:'system',content:coachSystemPrompt},{role:'user',content:JSON.stringify(payload)}],temperature:0.25,max_completion_tokens:1800,max_tokens:1800,reasoning_effort:payload.mode==='analysis'?'high':'medium',include_reasoning:false,response_format:candidate.provider==='Groq'?{type:'json_schema',json_schema:{name:'calicoach_response',strict:true,schema:responseSchema}}:{type:'json_object'}});
+    const messages=[{role:'system',content:coachSystemPrompt},{role:'user',content:JSON.stringify(payload)}];
+    if(candidate.provider==='Groq'){
+     body=JSON.stringify({model:candidate.model,messages,temperature:0.25,max_completion_tokens:1800,reasoning_effort:payload.mode==='analysis'?'high':'medium',include_reasoning:false,response_format:{type:'json_schema',json_schema:{name:'calicoach_response',strict:true,schema:responseSchema}}});
+    }else{
+     body=JSON.stringify({model:candidate.model,messages,temperature:0.25,max_tokens:1800,response_format:{type:'json_object'}});
+    }
    }
    response=await fetchImpl(url,{method:'POST',headers,body,signal:controller.signal});
    clearTimeout(timeout);
