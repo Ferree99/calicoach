@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:media && vite build",
+    "build": "npm run test:media && npm run test:coach && vite build",
     "preview": "vite preview",
-    "test:media": "node scripts/check-exercise-media.mjs"
+    "test:media": "node scripts/check-exercise-media.mjs",
+    "test:coach": "node --test scripts/coach.test.mjs",
+    "eval:coach": "node scripts/coach-eval.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
