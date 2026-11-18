@@ -11,7 +11,7 @@ export default function CoachChat({profile,plan,plans,planId,history,onSuggestio
  useEffect(()=>{try{setMessages(JSON.parse(localStorage.getItem(key))||[])}catch{setMessages([])}},[key]);
  useEffect(()=>{localStorage.setItem(key,JSON.stringify(messages.slice(-30)))},[messages,key]);
  const send=async(mode,plain)=>{
-  if(!code.trim()){setError('Per attivare Gemini, collega una volta questo profilo da Storico → Backup e sincronizzazione.');return}
+  if(!code.trim()){setError('Per attivare il Coach AI, collega una volta questo profilo da Storico → Backup e sincronizzazione.');return}
   const message=plain||input.trim();if(!message||busy)return;
   setBusy(true);setError('');setRetryRequest(null);
   if(mode==='chat'){
